@@ -753,7 +753,7 @@
 
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filter menu items">
             <button type="button" data-filter="all" class="filter-pill active-filter shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              All Dishes
+              All
             </button>
             <button type="button" data-filter="special" class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
               <span class="w-2 h-2 rounded-full bg-emeraldChef"></span>
@@ -1462,7 +1462,7 @@
       const state = {
         searchQuery: '',
         activeFilter: 'all',
-        activeCategoryId: MENU_DATA[0].id,
+        activeCategoryId: 'all',
         cart: loadCartFromStorage(),
         checkoutMode: 'delivery', // 'delivery' (COD) | 'dine_in' (QR-gated)
         qrSession: null, // { sessionToken, qrId, label, zone, presetTable, expiresAt }
@@ -2156,7 +2156,7 @@
         });
 
         grid.querySelectorAll('[data-jump-cat]').forEach((btn) => {
-          btn.addEventListener('click', () => scrollToCategory(btn.dataset.jumpCat));
+          btn.addEventListener('click', () => selectCategory(btn.dataset.jumpCat, true));
         });
         grid.querySelectorAll('[data-add-spotlight]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2178,7 +2178,8 @@
 
       function renderCategoryPills() {
         const container = document.getElementById('category-pills-container');
-        container.innerHTML = MENU_DATA.map((cat) => {
+        const sections = [{ id: 'all', shortTitle: 'All Dishes' }, ...MENU_DATA];
+        container.innerHTML = sections.map((cat) => {
           const isActive = cat.id === state.activeCategoryId;
           return `
             <button
@@ -2186,8 +2187,8 @@
               data-cat-pill="${escapeHTML(cat.id)}"
               class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all border ${
                 isActive
-                  ? 'bg-gold-500/20 text-gold-300 border-gold-400/70 shadow-gold-sm'
-                  : 'bg-obsidian-800/70 text-stone-400 border-white/10 hover:text-stone-200 hover:border-gold-500/35'
+                  ? 'bg-gold-500 text-obsidian-950 border-gold-400 font-bold shadow-gold-sm'
+                  : 'bg-obsidian-800/70 text-stone-300 border-white/10 hover:text-stone-100 hover:border-gold-500/35'
               }"
             >
               ${escapeHTML(cat.shortTitle)}
@@ -2196,45 +2197,45 @@
         }).join('');
 
         container.querySelectorAll('.cat-pill').forEach((pill) => {
-          pill.addEventListener('click', () => scrollToCategory(pill.dataset.catPill));
+          pill.addEventListener('click', () => selectCategory(pill.dataset.catPill, false));
         });
       }
 
       function updateActiveCategoryPill(catId) {
-        if (state.activeCategoryId === catId) return;
         state.activeCategoryId = catId;
         const container = document.getElementById('category-pills-container');
         document.querySelectorAll('.cat-pill').forEach((pill) => {
           const active = pill.dataset.catPill === catId;
           pill.className = `cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all border ${
             active
-              ? 'bg-gold-500/20 text-gold-300 border-gold-400/70 shadow-gold-sm'
-              : 'bg-obsidian-800/70 text-stone-400 border-white/10 hover:text-stone-200 hover:border-gold-500/35'
+              ? 'bg-gold-500 text-obsidian-950 border-gold-400 font-bold shadow-gold-sm'
+              : 'bg-obsidian-800/70 text-stone-300 border-white/10 hover:text-stone-100 hover:border-gold-500/35'
           }`;
           if (active && container) {
-            // Scroll ONLY the horizontal pill container; never call scrollIntoView() which fights vertical mobile scroll!
             const targetLeft = pill.offsetLeft - container.clientWidth / 2 + pill.clientWidth / 2;
             container.scrollLeft = Math.max(0, targetLeft);
           }
         });
       }
 
-      function scrollToCategory(catId) {
-        const target = document.getElementById(`cat-${catId}`);
-        if (!target) {
-          state.searchQuery = '';
-          state.activeFilter = 'all';
-          document.getElementById('menu-search-input').value = '';
-          document.getElementById('menu-search-clear').classList.add('hidden');
-          updateFilterPillStyles();
-          renderMenuSections();
-          setTimeout(() => scrollToCategory(catId), 60);
-          return;
+      function selectCategory(catId, alwaysScrollToMenu = false) {
+        updateActiveCategoryPill(catId || 'all');
+        renderMenuSections();
+
+        const menuSection = document.getElementById('menu');
+        const stickyBar = document.getElementById('menu-controls-sticky');
+        const container = document.getElementById('menu-sections-container');
+        if (container && menuSection) {
+          const stickyBottom = stickyBar ? stickyBar.getBoundingClientRect().bottom : 140;
+          const containerTop = container.getBoundingClientRect().top;
+          if (alwaysScrollToMenu || containerTop < stickyBottom - 16) {
+            const targetY = Math.max(
+              0,
+              container.getBoundingClientRect().top + window.scrollY - (stickyBar ? stickyBar.offsetHeight + 88 : 195)
+            );
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
         }
-        updateActiveCategoryPill(catId);
-        const yOffset = -195;
-        const y = target.getBoundingClientRect().top + window.scrollY + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
       }
 
       function matchesItem(item, categoryTitle, subgroupLabel = '') {
@@ -2308,9 +2309,6 @@
         `;
       }
 
-      let sectionObserver = null;
-      let scrollSpyObserver = null;
-
       function renderMenuSections() {
         const container = document.getElementById('menu-sections-container');
         const emptyState = document.getElementById('menu-empty-state');
@@ -2319,7 +2317,12 @@
         let totalMatched = 0;
         let sectionsHTML = '';
 
-        MENU_DATA.forEach((category) => {
+        const visibleCategories =
+          state.activeCategoryId && state.activeCategoryId !== 'all'
+            ? MENU_DATA.filter((c) => c.id === state.activeCategoryId)
+            : MENU_DATA;
+
+        visibleCategories.forEach((category) => {
           let innerHTML = '';
           let catMatchCount = 0;
 
@@ -2417,9 +2420,10 @@
         });
       }
 
+      let sectionObserver = null;
+
       function initScrollObservers() {
         if (sectionObserver) sectionObserver.disconnect();
-        if (scrollSpyObserver) scrollSpyObserver.disconnect();
 
         sectionObserver = new IntersectionObserver(
           (entries) => {
@@ -2434,20 +2438,6 @@
         );
 
         document.querySelectorAll('.reveal-section').forEach((el) => sectionObserver.observe(el));
-
-        scrollSpyObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const catId = entry.target.dataset.menuCategory;
-                if (catId) updateActiveCategoryPill(catId);
-              }
-            });
-          },
-          { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
-        );
-
-        document.querySelectorAll('[data-menu-category]').forEach((el) => scrollSpyObserver.observe(el));
       }
 
       /* -------------------------------------------------------------------
@@ -3004,9 +2994,11 @@
         document.getElementById('reset-filters-btn').addEventListener('click', () => {
           state.searchQuery = '';
           state.activeFilter = 'all';
+          state.activeCategoryId = 'all';
           searchInput.value = '';
           clearBtn.classList.add('hidden');
           updateFilterPillStyles();
+          updateActiveCategoryPill('all');
           renderMenuSections();
         });
 
