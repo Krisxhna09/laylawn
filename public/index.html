@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,12 +64,18 @@
       color-scheme: dark;
     }
 
-    html,
+    html {
+      background-color: #090a0c;
+      color: #edeae4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
       background-color: #090a0c;
       color: #edeae4;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -430,7 +436,7 @@
   <!-- =====================================================================
        3. HERO SECTION WITH SAKURA PETAL CANVAS & QR DINE-IN BANNER
        ===================================================================== -->
-  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-20">
+  <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-20">
     <canvas id="sakura-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
     <!-- Subtle Watermark Monogram Emblem -->
@@ -1970,6 +1976,9 @@
 
         function resizeCanvas() {
           const rect = canvas.parentElement.getBoundingClientRect();
+          if (width > 0 && Math.abs(rect.width - width) < 2 && Math.abs(rect.height - height) < 120) {
+            return;
+          }
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           width = rect.width;
           height = rect.height;
@@ -2194,6 +2203,7 @@
       function updateActiveCategoryPill(catId) {
         if (state.activeCategoryId === catId) return;
         state.activeCategoryId = catId;
+        const container = document.getElementById('category-pills-container');
         document.querySelectorAll('.cat-pill').forEach((pill) => {
           const active = pill.dataset.catPill === catId;
           pill.className = `cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all border ${
@@ -2201,8 +2211,10 @@
               ? 'bg-gold-500/20 text-gold-300 border-gold-400/70 shadow-gold-sm'
               : 'bg-obsidian-800/70 text-stone-400 border-white/10 hover:text-stone-200 hover:border-gold-500/35'
           }`;
-          if (active) {
-            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          if (active && container) {
+            // Scroll ONLY the horizontal pill container; never call scrollIntoView() which fights vertical mobile scroll!
+            const targetLeft = pill.offsetLeft - container.clientWidth / 2 + pill.clientWidth / 2;
+            container.scrollLeft = Math.max(0, targetLeft);
           }
         });
       }
@@ -2418,7 +2430,7 @@
               }
             });
           },
-          { threshold: 0.06, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
         );
 
         document.querySelectorAll('.reveal-section').forEach((el) => sectionObserver.observe(el));
@@ -3188,7 +3200,7 @@
             navbar.classList.remove('bg-obsidian-950/90', 'backdrop-blur-xl', 'border-gold-500/20', 'shadow-lg');
             navbar.classList.add('border-transparent');
           }
-        });
+        }, { passive: true });
 
         // Mobile Nav Drawer
         const mobileToggle = document.getElementById('mobile-menu-toggle');
