@@ -5,6 +5,7 @@ node_modules
 *.db
 *.db-shm
 *.db-wal
+.dev-staff-pin
 .env
 .env.*
 !.env.example

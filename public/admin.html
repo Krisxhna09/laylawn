@@ -101,10 +101,9 @@
             id="staff-pin-input"
             type="password"
             required
-            placeholder="Enter Staff PIN (default: 2026)"
+            placeholder="Enter Staff PIN"
             class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/15 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-gold-400"
           />
-          <p class="text-[11px] text-stone-500 mt-1.5">Default setup PIN is <code class="text-gold-300">2026</code> (override via <code class="text-stone-400">STAFF_PIN</code> env var).</p>
         </div>
         <p id="login-error" class="hidden text-xs text-chiliRed font-medium"></p>
         <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-bold text-xs uppercase tracking-[0.18em] hover:brightness-110 transition">
@@ -249,10 +248,7 @@
     (function () {
       'use strict';
 
-      const STAFF_PIN_SESSION_KEY = 'laylawn_staff_pin_v1';
-
       const adminState = {
-        pin: sessionStorage.getItem(STAFF_PIN_SESSION_KEY) || '',
         activeTab: 'orders',
         orderFilter: 'all',
         dashboardData: null,
@@ -295,16 +291,17 @@
       async function apiFetch(url, options = {}) {
         const res = await fetch(url, {
           ...options,
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
-            'x-staff-pin': adminState.pin,
+            'X-LayLawn-Admin': '1',
             ...(options.headers || {}),
           },
         });
         const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
-          logoutStaff();
-          throw new Error('Session unauthorized');
+        if (res.status === 401 || res.status === 503) {
+          logoutStaff(false);
+          throw new Error(data.error || 'Session unauthorized');
         }
         if (!res.ok) throw new Error(data.error || 'Request failed');
         return data;
@@ -318,10 +315,13 @@
         adminState.pollTimer = setInterval(loadDashboard, 6000);
       }
 
-      function logoutStaff() {
-        adminState.pin = '';
-        sessionStorage.removeItem(STAFF_PIN_SESSION_KEY);
+      async function logoutStaff(notifyServer = true) {
         if (adminState.pollTimer) clearInterval(adminState.pollTimer);
+        if (notifyServer) {
+          try {
+            await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+          } catch {}
+        }
         document.getElementById('dashboard-screen').classList.add('hidden');
         document.getElementById('login-screen').classList.remove('hidden');
       }
@@ -538,13 +538,17 @@
             const imgData = await apiFetch(
               `/api/admin/qr/${encodeURIComponent(qr.id)}/image?baseUrl=${encodeURIComponent(baseUrl)}`
             );
+            const safeQrSrc =
+              typeof imgData.qrDataUrl === 'string' && imgData.qrDataUrl.startsWith('data:image/png;base64,')
+                ? imgData.qrDataUrl
+                : '';
             return `
               <article class="print-tent-card rounded-3xl p-6 bg-obsidian-800 border ${qr.isActive ? 'border-gold-500/40' : 'border-white/10 opacity-60'} flex flex-col items-center text-center space-y-4">
                 <div class="w-full flex items-center justify-between text-xs no-print">
                   <span class="px-2.5 py-0.5 rounded-full ${qr.isActive ? 'bg-emeraldChef/20 text-emerald-300 border border-emeraldChef/50' : 'bg-chiliRed/20 text-red-300 border border-chiliRed/50'} text-[10px] font-bold uppercase">
                     ${qr.isActive ? 'Active' : 'Revoked'}
                   </span>
-                  <span class="text-stone-400">Scans: <strong class="text-gold-300">${qr.scanCount}</strong></span>
+                  <span class="text-stone-400">Scans: <strong class="text-gold-300">${Number(qr.scanCount) || 0}</strong></span>
                 </div>
 
                 <div>
@@ -554,7 +558,7 @@
                 </div>
 
                 <div class="p-3 rounded-2xl bg-white shadow-xl">
-                  <img src="${imgData.qrDataUrl}" alt="QR Code for ${escapeHTML(qr.label)}" class="w-48 h-48 object-contain" />
+                  <img src="${safeQrSrc}" alt="QR Code for ${escapeHTML(qr.label)}" class="w-48 h-48 object-contain" />
                 </div>
 
                 <div class="space-y-1">
@@ -565,7 +569,7 @@
 
                 <div class="no-print w-full grid grid-cols-3 gap-2 pt-2">
                   <a
-                    href="${imgData.qrDataUrl}"
+                    href="${safeQrSrc}"
                     download="the-lay-lawn-${escapeHTML(qr.id)}.png"
                     class="py-2 px-2 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-[11px] uppercase tracking-wide hover:brightness-110 transition text-center"
                   >
@@ -675,23 +679,25 @@
       /* Bind Events */
       document.getElementById('staff-login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pin = document.getElementById('staff-pin-input').value.trim();
+        const pinInput = document.getElementById('staff-pin-input');
+        const pin = pinInput.value.trim();
         const errEl = document.getElementById('login-error');
         errEl.classList.add('hidden');
 
         try {
           const res = await fetch('/api/admin/login', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ pin }),
           });
+          const data = await res.json().catch(() => ({}));
           if (!res.ok) {
-            errEl.textContent = 'Incorrect Staff PIN. Please try again.';
+            errEl.textContent = data.error || 'Incorrect Staff PIN. Please try again.';
             errEl.classList.remove('hidden');
             return;
           }
-          adminState.pin = pin;
-          sessionStorage.setItem(STAFF_PIN_SESSION_KEY, pin);
+          pinInput.value = '';
           showDashboardScreen();
         } catch {
           errEl.textContent = 'Unable to connect to server.';
@@ -699,7 +705,7 @@
         }
       });
 
-      document.getElementById('staff-logout-btn').addEventListener('click', logoutStaff);
+      document.getElementById('staff-logout-btn').addEventListener('click', () => logoutStaff(true));
       document.getElementById('refresh-dashboard-btn').addEventListener('click', loadDashboard);
       document.getElementById('admin-tab-orders').addEventListener('click', () => switchAdminTab('orders'));
       document.getElementById('admin-tab-qr').addEventListener('click', () => switchAdminTab('qr'));
@@ -738,9 +744,18 @@
       document.getElementById('print-all-qr-btn').addEventListener('click', () => window.print());
 
       switchAdminTab('orders');
-      if (adminState.pin) {
-        showDashboardScreen();
-      }
+      fetch('/api/admin/session', { credentials: 'same-origin' })
+        .then((r) => r.json())
+        .then((s) => {
+          if (s.authenticated) {
+            showDashboardScreen();
+          } else if (s.configured === false) {
+            const errEl = document.getElementById('login-error');
+            errEl.textContent = 'Staff Portal requires STAFF_PIN environment variable to be configured.';
+            errEl.classList.remove('hidden');
+          }
+        })
+        .catch(() => {});
     })();
   </script>
 </body>

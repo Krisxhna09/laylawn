@@ -10,6 +10,7 @@ const QRCode = require('qrcode');
 
 const { MENU_DATA, SPOTLIGHT_DISHES, buildPriceLookup } = require('./data/menu-data');
 
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const PORT =
   process.env.PORT !== undefined && process.env.PORT !== ''
     ? Number(process.env.PORT)
@@ -94,13 +95,66 @@ function getOrCreateSetting(key, defaultValueFactory) {
   return val;
 }
 
-const QR_SECRET = process.env.QR_SECRET || getOrCreateSetting('qr_secret', () => crypto.randomBytes(32).toString('hex'));
-const STAFF_PIN = process.env.STAFF_PIN || getOrCreateSetting('staff_pin', () => '2026');
+const QR_SECRET =
+  process.env.QR_SECRET ||
+  getOrCreateSetting('qr_secret', () => crypto.randomBytes(32).toString('hex'));
+
+if (IS_PRODUCTION && !process.env.QR_SECRET) {
+  console.warn(
+    '⚠️  Warning: QR_SECRET environment variable is not set; using database-persisted secret.'
+  );
+}
+
+/**
+ * Resolves the Staff PIN safely:
+ * - In production: requires process.env.STAFF_PIN (fail-closed; zero hardcoded fallback).
+ * - In local dev: uses process.env.STAFF_PIN or a locally generated gitignored PIN in DATA_DIR/.dev-staff-pin.
+ */
+function resolveStaffPin() {
+  const envPin = String(process.env.STAFF_PIN || '').trim();
+  if (envPin) return envPin;
+  if (IS_PRODUCTION) return null;
+
+  const devPinFile = path.join(DATA_DIR, '.dev-staff-pin');
+  try {
+    if (fs.existsSync(devPinFile)) {
+      const existing = fs.readFileSync(devPinFile, 'utf8').trim();
+      if (existing) return existing;
+    }
+    const generated = crypto.randomInt(100000, 999999).toString();
+    fs.writeFileSync(devPinFile, generated, { encoding: 'utf8', mode: 0o600 });
+    return generated;
+  } catch {
+    return null;
+  }
+}
+
+const STAFF_PIN = resolveStaffPin();
+if (IS_PRODUCTION && !STAFF_PIN) {
+  console.warn(
+    '⚠️  Warning: STAFF_PIN environment variable is not set. Staff Portal login (/admin.html) is disabled until STAFF_PIN is configured.'
+  );
+}
 
 const PRICE_LOOKUP = buildPriceLookup();
+const ALLOWED_RESERVATION_SLOTS = new Set([
+  '12:30 PM',
+  '01:30 PM',
+  '02:30 PM',
+  '06:30 PM',
+  '07:30 PM',
+  '08:30 PM',
+  '09:30 PM',
+  '10:30 PM',
+]);
+const ALLOWED_RESERVATION_SEATING = new Set([
+  'Sakura Lawn',
+  'Obsidian Lounge',
+  'Private Cabana',
+]);
 
 /* =========================================================================
-   2. CRYPTOGRAPHIC QR TOKEN & SESSION HELPERS
+   2. CRYPTOGRAPHIC TOKEN, COOKIE & RATE LIMIT HELPERS
    ========================================================================= */
 function hmacHex(input) {
   return crypto.createHmac('sha256', QR_SECRET).update(String(input)).digest('hex');
@@ -110,11 +164,13 @@ function hmacBase64Url(input) {
   return crypto.createHmac('sha256', QR_SECRET).update(String(input)).digest('base64url');
 }
 
+/**
+ * Constant-time equality over fixed-length HMAC digests so input lengths cannot leak via timing.
+ */
 function safeEqual(a, b) {
-  const bufA = Buffer.from(String(a || ''));
-  const bufB = Buffer.from(String(b || ''));
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
+  const digA = crypto.createHmac('sha256', QR_SECRET).update(String(a || '')).digest();
+  const digB = crypto.createHmac('sha256', QR_SECRET).update(String(b || '')).digest();
+  return crypto.timingSafeEqual(digA, digB);
 }
 
 function signQrToken(qrId) {
@@ -124,9 +180,8 @@ function signQrToken(qrId) {
 
 function parseRawQrInput(rawInput) {
   const text = String(rawInput || '').trim();
-  if (!text) return '';
+  if (!text || text.length > 512) return '';
 
-  // Support full URLs like http://192.168.1.10:3000/?qr=QR-XXXX.sig
   try {
     if (/^https?:\/\//i.test(text)) {
       const url = new URL(text);
@@ -150,7 +205,9 @@ function verifyQrToken(rawInput) {
   if (parts.length !== 2) return null;
 
   const [qrId, sig] = parts;
-  if (!qrId || !sig) return null;
+  if (!/^[A-Za-z0-9_-]{4,32}$/.test(qrId) || !/^[a-f0-9]{24}$/i.test(sig)) {
+    return null;
+  }
 
   const expectedSig = hmacHex(`QR:${qrId}`).slice(0, 24);
   if (!safeEqual(sig, expectedSig)) return null;
@@ -164,7 +221,7 @@ function verifyQrToken(rawInput) {
 }
 
 function createQrSessionToken(qrRow) {
-  const expiresAt = Date.now() + 3 * 60 * 60 * 1000; // 3 hours per dining session
+  const expiresAt = Date.now() + 3 * 60 * 60 * 1000;
   const payload = {
     qrId: qrRow.id,
     label: qrRow.label,
@@ -182,6 +239,8 @@ function verifyQrSessionToken(sessionToken) {
   const parts = String(sessionToken || '').trim().split('.');
   if (parts.length !== 2) return null;
   const [encoded, sig] = parts;
+  if (!encoded || !sig) return null;
+
   const expectedSig = hmacBase64Url(`SESSION:${encoded}`);
   if (!safeEqual(sig, expectedSig)) return null;
 
@@ -190,7 +249,9 @@ function verifyQrSessionToken(sessionToken) {
     if (!payload || !payload.qrId || Date.now() > Number(payload.exp || 0)) {
       return null;
     }
-    const row = db.prepare('SELECT id, label, zone, is_active FROM qr_tokens WHERE id = ?').get(payload.qrId);
+    const row = db
+      .prepare('SELECT id, label, zone, is_active FROM qr_tokens WHERE id = ?')
+      .get(payload.qrId);
     if (!row || Number(row.is_active) !== 1) return null;
     return payload;
   } catch {
@@ -198,22 +259,97 @@ function verifyQrSessionToken(sessionToken) {
   }
 }
 
+const STAFF_COOKIE_NAME = 'laylawn_staff_session';
+const STAFF_SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+
+function createStaffSessionToken() {
+  const payload = {
+    sub: 'staff',
+    jti: crypto.randomBytes(8).toString('hex'),
+    iat: Date.now(),
+    exp: Date.now() + STAFF_SESSION_TTL_MS,
+  };
+  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = hmacBase64Url(`STAFF:${encoded}`);
+  return `${encoded}.${sig}`;
+}
+
+function verifyStaffSessionToken(token) {
+  if (!STAFF_PIN) return null;
+  const parts = String(token || '').trim().split('.');
+  if (parts.length !== 2) return null;
+  const [encoded, sig] = parts;
+  if (!encoded || !sig) return null;
+
+  const expectedSig = hmacBase64Url(`STAFF:${encoded}`);
+  if (!safeEqual(sig, expectedSig)) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
+    if (!payload || payload.sub !== 'staff' || Date.now() > Number(payload.exp || 0)) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function parseCookies(cookieHeader) {
+  const map = new Map();
+  if (!cookieHeader) return map;
+  for (const part of String(cookieHeader).split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) map.set(key, decodeURIComponent(val));
+  }
+  return map;
+}
+
+function getStaffTokenFromRequest(req) {
+  const cookies = parseCookies(req.headers.cookie);
+  const cookieToken = cookies.get(STAFF_COOKIE_NAME);
+  if (cookieToken) return cookieToken;
+
+  const authHeader = String(req.headers.authorization || '');
+  if (authHeader.startsWith('Bearer ')) {
+    return authHeader.slice('Bearer '.length).trim();
+  }
+  return '';
+}
+
 function signOrderReceiptToken(orderCode) {
   return hmacBase64Url(`RECEIPT:${orderCode}`);
 }
 
 function isPrivateOrLocalOrigin(origin) {
-  return /^https?:\/\/(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(origin || '');
+  return /^https?:\/\/(localhost|127\.0\.0\.1|10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(
+    origin || ''
+  );
+}
+
+function normalizeHttpOrigin(rawOrigin) {
+  try {
+    const parsed = new URL(String(rawOrigin || '').trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (parsed.username || parsed.password) return null;
+    return parsed.origin;
+  } catch {
+    return null;
+  }
 }
 
 function getLocalNetworkOrigins(reqOrigin, boundPort = PORT) {
   const origins = [];
-  const publicUrl = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const publicUrl = normalizeHttpOrigin(process.env.PUBLIC_URL);
   if (publicUrl) origins.push(publicUrl);
-  if (reqOrigin && !origins.includes(reqOrigin)) origins.push(reqOrigin);
 
-  // Only include local LAN/localhost candidates when running locally
-  if (!reqOrigin || isPrivateOrLocalOrigin(reqOrigin)) {
+  const safeReqOrigin = normalizeHttpOrigin(reqOrigin);
+  if (safeReqOrigin && !origins.includes(safeReqOrigin)) origins.push(safeReqOrigin);
+
+  if (!safeReqOrigin || isPrivateOrLocalOrigin(safeReqOrigin)) {
     const interfaces = os.networkInterfaces();
     for (const name of Object.keys(interfaces)) {
       for (const iface of interfaces[name] || []) {
@@ -229,22 +365,97 @@ function getLocalNetworkOrigins(reqOrigin, boundPort = PORT) {
   return origins;
 }
 
+/**
+ * In-memory sliding-window rate limiter (zero external dependency).
+ */
+function createRateLimiter({ windowMs, max, keyPrefix }) {
+  const hits = new Map();
+  const timer = setInterval(() => {
+    const cutoff = Date.now() - windowMs;
+    for (const [key, timestamps] of hits.entries()) {
+      const recent = timestamps.filter((t) => t > cutoff);
+      if (recent.length === 0) hits.delete(key);
+      else hits.set(key, recent);
+    }
+  }, Math.min(windowMs, 60_000));
+  timer.unref();
+
+  return function rateLimitMiddleware(req, res, next) {
+    const now = Date.now();
+    const cutoff = now - windowMs;
+    const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+    const key = `${keyPrefix}:${ip}`;
+    const recent = (hits.get(key) || []).filter((t) => t > cutoff);
+
+    if (recent.length >= max) {
+      const retryAfterSec = Math.max(1, Math.ceil((recent[0] + windowMs - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfterSec));
+      return res.status(429).json({
+        error: `Too many requests. Please wait ${retryAfterSec}s before trying again.`,
+      });
+    }
+
+    recent.push(now);
+    hits.set(key, recent);
+    next();
+  };
+}
+
+const loginLimiter = createRateLimiter({ windowMs: 15 * 60_000, max: 5, keyPrefix: 'login' });
+const qrVerifyLimiter = createRateLimiter({ windowMs: 5 * 60_000, max: 30, keyPrefix: 'qr' });
+const orderLimiter = createRateLimiter({ windowMs: 10 * 60_000, max: 25, keyPrefix: 'order' });
+const trackLimiter = createRateLimiter({ windowMs: 5 * 60_000, max: 30, keyPrefix: 'track' });
+
 /* Seed one default active Restaurant QR code if none exist yet */
 const existingQrCount = db.prepare('SELECT COUNT(*) AS count FROM qr_tokens').get().count;
 if (existingQrCount === 0) {
   db.prepare(
     'INSERT INTO qr_tokens (id, label, zone, preset_table, is_active, scan_count, created_at) VALUES (?, ?, ?, ?, 1, 0, ?)'
-  ).run('QR-LAYLAWN1', 'Main Restaurant Floor QR', 'Sakura Lawn & Obsidian Lounge', '', new Date().toISOString());
+  ).run(
+    'QR-LAYLAWN1',
+    'Main Restaurant Floor QR',
+    'Sakura Lawn & Obsidian Lounge',
+    '',
+    new Date().toISOString()
+  );
 }
 
 /* =========================================================================
-   3. EXPRESS APP SETUP & MIDDLEWARE
+   3. EXPRESS APP SETUP & SECURITY MIDDLEWARE
    ========================================================================= */
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '512kb' }));
 
-// Serve canonical menu data & local jsQR library before static middleware
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com",
+      "img-src 'self' data: blob:",
+      "connect-src 'self'",
+      "frame-ancestors 'none'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join('; ')
+  );
+  if (req.secure) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
+app.use(express.json({ limit: '128kb' }));
+
 app.get('/data/menu-data.js', (_req, res) => {
   res.sendFile(path.join(__dirname, 'data', 'menu-data.js'));
 });
@@ -256,10 +467,27 @@ app.get('/vendor/jsqr.js', (_req, res) => {
 app.use(express.static(path.join(__dirname, 'public')));
 
 function requireStaffAuth(req, res, next) {
-  const pin = req.headers['x-staff-pin'];
-  if (!safeEqual(pin, STAFF_PIN)) {
-    return res.status(401).json({ error: 'Unauthorized: Invalid Staff PIN.' });
+  if (!STAFF_PIN) {
+    return res.status(503).json({
+      error: 'Staff Portal is disabled until STAFF_PIN is configured on the server.',
+    });
   }
+
+  const token = getStaffTokenFromRequest(req);
+  const session = verifyStaffSessionToken(token);
+  if (!session) {
+    return res.status(401).json({ error: 'Unauthorized: Staff session missing or expired.' });
+  }
+
+  // CSRF defense-in-depth: mutating admin actions require explicit custom header
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    const csrfHeader = req.headers['x-laylawn-admin'];
+    if (csrfHeader !== '1') {
+      return res.status(403).json({ error: 'Forbidden: Missing admin request header.' });
+    }
+  }
+
+  req.staffSession = session;
   next();
 }
 
@@ -267,14 +495,22 @@ function normalizePhoneDigits(phone) {
   return String(phone || '').replace(/\D/g, '');
 }
 
-function generateUniqueCode(prefix, table, column) {
+const ALLOWED_CODE_TABLES = new Map([
+  ['orders', 'order_code'],
+  ['reservations', 'ref_code'],
+]);
+
+function generateUniqueCode(prefix, table) {
+  const column = ALLOWED_CODE_TABLES.get(table);
+  if (!column) throw new Error('Invalid code table');
+
   for (let i = 0; i < 8; i++) {
-    const num = Math.floor(100000 + Math.random() * 900000);
-    const code = `${prefix}-${num}`;
+    const hex = crypto.randomBytes(4).toString('hex').toUpperCase();
+    const code = `${prefix}-${hex}`;
     const exists = db.prepare(`SELECT 1 FROM ${table} WHERE ${column} = ?`).get(code);
     if (!exists) return code;
   }
-  return `${prefix}-${Date.now().toString().slice(-6)}`;
+  return `${prefix}-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
 }
 
 function formatOrderRow(row) {
@@ -303,6 +539,30 @@ function formatOrderRow(row) {
   };
 }
 
+function setStaffSessionCookie(res, req, token) {
+  const parts = [
+    `${STAFF_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'HttpOnly',
+    'SameSite=Strict',
+    'Path=/api/admin',
+    `Max-Age=${Math.floor(STAFF_SESSION_TTL_MS / 1000)}`,
+  ];
+  if (req.secure) parts.push('Secure');
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+function clearStaffSessionCookie(res, req) {
+  const parts = [
+    `${STAFF_COOKIE_NAME}=`,
+    'HttpOnly',
+    'SameSite=Strict',
+    'Path=/api/admin',
+    'Max-Age=0',
+  ];
+  if (req.secure) parts.push('Secure');
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
 /* =========================================================================
    4. PUBLIC CUSTOMER API ROUTES
    ========================================================================= */
@@ -314,14 +574,13 @@ app.get('/api/menu', (_req, res) => {
   res.json({ categories: MENU_DATA, spotlight: SPOTLIGHT_DISHES });
 });
 
-/**
- * Verifies a scanned QR code token and issues a session-scoped unlock token.
- * Note: Never persists across browser tabs unless the user scans the QR code.
- */
-app.post('/api/qr/verify', (req, res) => {
+app.post('/api/qr/verify', qrVerifyLimiter, (req, res) => {
   const rawQr = req.body?.qrContent || req.body?.token || '';
-  const qrRow = verifyQrToken(rawQr);
+  if (typeof rawQr !== 'string' || rawQr.length > 512) {
+    return res.status(400).json({ unlocked: false, error: 'Invalid QR payload.' });
+  }
 
+  const qrRow = verifyQrToken(rawQr);
   if (!qrRow) {
     return res.status(401).json({
       unlocked: false,
@@ -343,9 +602,6 @@ app.post('/api/qr/verify', (req, res) => {
   });
 });
 
-/**
- * Checks whether an existing tab sessionToken is still valid and active.
- */
 app.post('/api/qr/validate-session', (req, res) => {
   const token = req.body?.sessionToken || req.headers['x-qr-session'] || '';
   const payload = verifyQrSessionToken(token);
@@ -362,11 +618,7 @@ app.post('/api/qr/validate-session', (req, res) => {
   });
 });
 
-/**
- * Places either a QR-gated Dine-In order (with user-entered Table Number)
- * or a Cash on Delivery (COD) food delivery order.
- */
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', orderLimiter, (req, res) => {
   const {
     orderType,
     tableNumber,
@@ -384,7 +636,6 @@ app.post('/api/orders', (req, res) => {
     return res.status(400).json({ error: 'Invalid order type. Must be dine_in or delivery.' });
   }
 
-  // STRICT SERVER-SIDE QR GATE FOR DINE-IN BOOKING ORDERS
   let verifiedQrSession = null;
   if (orderType === 'dine_in') {
     const token = qrSessionToken || req.headers['x-qr-session'] || '';
@@ -397,13 +648,13 @@ app.post('/api/orders', (req, res) => {
     }
   }
 
-  // Validate items against authoritative menu data
   if (!Array.isArray(items) || items.length === 0 || items.length > 50) {
-    return res.status(400).json({ error: 'Your order cart is empty.' });
+    return res.status(400).json({ error: 'Your order cart is empty or exceeds item limits.' });
   }
 
   const canonicalItems = [];
   let subtotal = 0;
+  let totalItemCount = 0;
 
   for (const rawItem of items) {
     const name = String(rawItem?.name || '').trim();
@@ -412,6 +663,10 @@ app.post('/api/orders', (req, res) => {
 
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
       return res.status(400).json({ error: `Invalid quantity for "${name || 'item'}".` });
+    }
+    totalItemCount += qty;
+    if (totalItemCount > 100) {
+      return res.status(400).json({ error: 'Maximum 100 total items allowed per order.' });
     }
 
     const menuRecord = PRICE_LOOKUP.get(`${name}__${variantLabel}`);
@@ -430,7 +685,6 @@ app.post('/api/orders', (req, res) => {
     });
   }
 
-  // Validate customer details
   const cleanName = String(customerName || '').trim();
   const cleanPhone = String(customerPhone || '').trim();
   const phoneDigits = normalizePhoneDigits(cleanPhone);
@@ -450,8 +704,8 @@ app.post('/api/orders', (req, res) => {
 
   if (orderType === 'dine_in') {
     cleanTable = String(tableNumber || '').trim();
-    if (!cleanTable || cleanTable.length > 24) {
-      return res.status(400).json({ error: 'Please enter your table number.' });
+    if (!/^[A-Za-z0-9\s\-_#]{1,24}$/.test(cleanTable)) {
+      return res.status(400).json({ error: 'Please enter a valid table number (letters/numbers only).' });
     }
     paymentMethod = 'CASH_AT_TABLE';
   } else {
@@ -469,7 +723,7 @@ app.post('/api/orders', (req, res) => {
   const deliveryFee = orderType === 'delivery' ? (subtotal >= 499 ? 0 : 40) : 0;
   const totalAmount = subtotal + gstAmount + deliveryFee;
 
-  const orderCode = generateUniqueCode('LL', 'orders', 'order_code');
+  const orderCode = generateUniqueCode('LL', 'orders');
   const now = new Date().toISOString();
 
   db.prepare(`
@@ -509,16 +763,13 @@ app.post('/api/orders', (req, res) => {
   });
 });
 
-/**
- * Live order tracking endpoint (requires either signed receiptSig or matching phone last 4 digits).
- */
-app.get('/api/orders/track', (req, res) => {
+app.get('/api/orders/track', trackLimiter, (req, res) => {
   const code = String(req.query.code || '').trim().toUpperCase();
   const phoneInput = normalizePhoneDigits(req.query.phone || '');
   const receiptSig = String(req.query.sig || '').trim();
 
-  if (!code) {
-    return res.status(400).json({ error: 'Order code is required.' });
+  if (!/^LL-[A-Z0-9]{6,10}$/.test(code)) {
+    return res.status(400).json({ error: 'Valid Order ID is required.' });
   }
 
   const row = db.prepare('SELECT * FROM orders WHERE order_code = ?').get(code);
@@ -526,25 +777,22 @@ app.get('/api/orders/track', (req, res) => {
     return res.status(404).json({ error: 'Order not found. Please check your Order ID.' });
   }
 
-  const sigValid = receiptSig && safeEqual(receiptSig, signOrderReceiptToken(row.order_code));
+  const sigValid = Boolean(receiptSig) && safeEqual(receiptSig, signOrderReceiptToken(row.order_code));
   const storedDigits = normalizePhoneDigits(row.customer_phone);
   const phoneMatches =
-    phoneInput.length >= 4 &&
-    (storedDigits === phoneInput || storedDigits.endsWith(phoneInput.slice(-4)));
+    phoneInput.length >= 10 &&
+    (storedDigits === phoneInput || storedDigits.slice(-10) === phoneInput.slice(-10));
 
   if (!sigValid && !phoneMatches) {
     return res.status(403).json({
-      error: 'Please enter the phone number (or last 4 digits) used when placing this order.',
+      error: 'Please enter the full 10-digit phone number used when placing this order.',
     });
   }
 
   res.json({ order: formatOrderRow(row) });
 });
 
-/**
- * Advance Table Reservation endpoint persisted in SQLite.
- */
-app.post('/api/reservations', (req, res) => {
+app.post('/api/reservations', orderLimiter, (req, res) => {
   const { customerName, customerPhone, date, timeSlot, guests, seating, shortlist } = req.body || {};
 
   const cleanName = String(customerName || '').trim();
@@ -554,16 +802,38 @@ app.post('/api/reservations', (req, res) => {
   const cleanGuests = String(guests || '').trim();
   const cleanSeating = String(seating || '').trim();
 
-  if (cleanName.length < 2) return res.status(400).json({ error: 'Please enter your full name.' });
-  if (normalizePhoneDigits(cleanPhone).length < 10) {
+  if (cleanName.length < 2 || cleanName.length > 80) {
+    return res.status(400).json({ error: 'Please enter your full name.' });
+  }
+  if (normalizePhoneDigits(cleanPhone).length < 10 || normalizePhoneDigits(cleanPhone).length > 15) {
     return res.status(400).json({ error: 'Please enter a valid 10-digit phone number.' });
   }
-  if (!cleanDate || !cleanTime || !cleanGuests || !cleanSeating) {
-    return res.status(400).json({ error: 'Please complete all reservation fields.' });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate) || Number.isNaN(Date.parse(`${cleanDate}T00:00:00Z`))) {
+    return res.status(400).json({ error: 'Please select a valid reservation date.' });
+  }
+  if (!ALLOWED_RESERVATION_SLOTS.has(cleanTime)) {
+    return res.status(400).json({ error: 'Please select a valid time slot.' });
+  }
+  if (!cleanGuests || cleanGuests.length > 40) {
+    return res.status(400).json({ error: 'Please select party size.' });
+  }
+  if (!ALLOWED_RESERVATION_SEATING.has(cleanSeating)) {
+    return res.status(400).json({ error: 'Please select a valid seating area.' });
   }
 
-  const safeShortlist = Array.isArray(shortlist) ? shortlist.slice(0, 30) : [];
-  const refCode = generateUniqueCode('TLL', 'reservations', 'ref_code');
+  const safeShortlist = [];
+  if (Array.isArray(shortlist)) {
+    for (const item of shortlist.slice(0, 30)) {
+      const name = String(item?.name || '').trim();
+      const variantLabel = String(item?.variantLabel || '').trim();
+      const qty = Number(item?.qty);
+      if (PRICE_LOOKUP.has(`${name}__${variantLabel}`) && Number.isInteger(qty) && qty >= 1 && qty <= 50) {
+        safeShortlist.push({ name, variantLabel, qty });
+      }
+    }
+  }
+
+  const refCode = generateUniqueCode('TLL', 'reservations');
   const now = new Date().toISOString();
 
   db.prepare(`
@@ -602,11 +872,35 @@ app.post('/api/reservations', (req, res) => {
 /* =========================================================================
    5. STAFF KITCHEN, COD DISPATCH & QR CODE STUDIO API
    ========================================================================= */
-app.post('/api/admin/login', (req, res) => {
+app.get('/api/admin/session', (req, res) => {
+  if (!STAFF_PIN) {
+    return res.json({ authenticated: false, configured: false });
+  }
+  const token = getStaffTokenFromRequest(req);
+  const valid = Boolean(verifyStaffSessionToken(token));
+  res.json({ authenticated: valid, configured: true });
+});
+
+app.post('/api/admin/login', loginLimiter, (req, res) => {
+  if (!STAFF_PIN) {
+    return res.status(503).json({
+      ok: false,
+      error: 'Staff Portal is disabled until STAFF_PIN is configured on the server.',
+    });
+  }
+
   const pin = String(req.body?.pin || '').trim();
-  if (!safeEqual(pin, STAFF_PIN)) {
+  if (!pin || pin.length > 64 || !safeEqual(pin, STAFF_PIN)) {
     return res.status(401).json({ ok: false, error: 'Incorrect Staff PIN.' });
   }
+
+  const sessionToken = createStaffSessionToken();
+  setStaffSessionCookie(res, req, sessionToken);
+  res.json({ ok: true, token: sessionToken });
+});
+
+app.post('/api/admin/logout', (req, res) => {
+  clearStaffSessionCookie(res, req);
   res.json({ ok: true });
 });
 
@@ -671,6 +965,9 @@ app.patch('/api/admin/orders/:code/status', requireStaffAuth, (req, res) => {
   const status = String(req.body?.status || '').trim();
   const allowed = ['pending', 'confirmed', 'preparing', 'ready', 'out_for_delivery', 'completed', 'cancelled'];
 
+  if (!/^LL-[A-Z0-9]{6,10}$/.test(code)) {
+    return res.status(400).json({ error: 'Invalid order code.' });
+  }
   if (!allowed.includes(status)) {
     return res.status(400).json({ error: 'Invalid status value.' });
   }
@@ -697,6 +994,10 @@ app.patch('/api/admin/orders/:code/status', requireStaffAuth, (req, res) => {
 app.patch('/api/admin/reservations/:refCode/status', requireStaffAuth, (req, res) => {
   const refCode = String(req.params.refCode || '').trim().toUpperCase();
   const status = String(req.body?.status || '').trim();
+
+  if (!/^TLL-[A-Z0-9]{6,10}$/.test(refCode)) {
+    return res.status(400).json({ error: 'Invalid reservation reference.' });
+  }
   if (!['confirmed', 'seated', 'cancelled'].includes(status)) {
     return res.status(400).json({ error: 'Invalid reservation status.' });
   }
@@ -709,10 +1010,15 @@ app.patch('/api/admin/reservations/:refCode/status', requireStaffAuth, (req, res
 });
 
 app.post('/api/admin/qr/generate', requireStaffAuth, async (req, res) => {
-  const label = String(req.body?.label || '').trim() || 'Restaurant Table QR';
-  const zone = String(req.body?.zone || '').trim() || 'Main Dining';
+  const label = (String(req.body?.label || '').trim() || 'Restaurant Table QR').slice(0, 80);
+  const zone = (String(req.body?.zone || '').trim() || 'Main Dining').slice(0, 80);
   const presetTable = String(req.body?.presetTable || '').trim().slice(0, 20);
-  const baseUrl = String(req.body?.baseUrl || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  const requestedBase = req.body?.baseUrl || `${req.protocol}://${req.get('host')}`;
+  const baseUrl = normalizeHttpOrigin(requestedBase);
+
+  if (!baseUrl) {
+    return res.status(400).json({ error: 'Invalid baseUrl. Must be a valid http:// or https:// origin.' });
+  }
 
   const qrId = 'QR-' + crypto.randomBytes(4).toString('hex').toUpperCase();
   const now = new Date().toISOString();
@@ -748,7 +1054,15 @@ app.post('/api/admin/qr/generate', requireStaffAuth, async (req, res) => {
 
 app.get('/api/admin/qr/:id/image', requireStaffAuth, async (req, res) => {
   const qrId = String(req.params.id || '').trim();
-  const baseUrl = String(req.query.baseUrl || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+  if (!/^[A-Za-z0-9_-]{4,32}$/.test(qrId)) {
+    return res.status(400).json({ error: 'Invalid QR ID format.' });
+  }
+
+  const requestedBase = req.query.baseUrl || `${req.protocol}://${req.get('host')}`;
+  const baseUrl = normalizeHttpOrigin(requestedBase);
+  if (!baseUrl) {
+    return res.status(400).json({ error: 'Invalid baseUrl. Must be a valid http:// or https:// origin.' });
+  }
 
   const row = db.prepare('SELECT * FROM qr_tokens WHERE id = ?').get(qrId);
   if (!row) return res.status(404).json({ error: 'QR token not found.' });
@@ -767,12 +1081,25 @@ app.get('/api/admin/qr/:id/image', requireStaffAuth, async (req, res) => {
 
 app.patch('/api/admin/qr/:id/toggle', requireStaffAuth, (req, res) => {
   const qrId = String(req.params.id || '').trim();
+  if (!/^[A-Za-z0-9_-]{4,32}$/.test(qrId)) {
+    return res.status(400).json({ error: 'Invalid QR ID format.' });
+  }
+
   const row = db.prepare('SELECT is_active FROM qr_tokens WHERE id = ?').get(qrId);
   if (!row) return res.status(404).json({ error: 'QR token not found.' });
 
   const nextState = Number(row.is_active) === 1 ? 0 : 1;
   db.prepare('UPDATE qr_tokens SET is_active = ? WHERE id = ?').run(nextState, qrId);
   res.json({ id: qrId, isActive: nextState === 1 });
+});
+
+/* Error handler: never leak stack traces or internal errors to clients */
+app.use((err, _req, res, _next) => {
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON request body.' });
+  }
+  console.error('Unhandled error:', err);
+  res.status(500).json({ error: 'Internal server error.' });
 });
 
 function startServer(port = PORT, host = '0.0.0.0') {
@@ -796,7 +1123,7 @@ function startServer(port = PORT, host = '0.0.0.0') {
     const origins = getLocalNetworkOrigins(`http://localhost:${actualPort}`, actualPort);
     console.log(`\n✨ The Lay Lawn Server running:`);
     origins.forEach((url) => console.log(`   → ${url}`));
-    console.log(`   → Staff Kitchen & QR Portal: http://localhost:${actualPort}/admin.html (PIN: ${STAFF_PIN})\n`);
+    console.log(`   → Staff Kitchen & QR Portal: http://localhost:${actualPort}/admin.html\n`);
   });
   return server;
 }
