@@ -1,0 +1,18 @@
+{
+  "name": "the-lay-lawn-restaurant",
+  "version": "1.0.0",
+  "description": "The Lay Lawn — Full-stack restaurant website with QR-gated dine-in table ordering, Cash on Delivery ordering, table reservations, and staff kitchen/QR portal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  }
+}
