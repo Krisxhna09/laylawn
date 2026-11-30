@@ -93,7 +93,12 @@ describe('The Lay Lawn Full-Stack & Security Suite', () => {
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(res.headers.get('x-frame-options'), 'DENY');
     assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+    assert.ok(res.headers.get('cache-control')?.includes('s-maxage=3600'));
     assert.ok(res.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+
+    const adminPageRes = await fetch(`${baseUrl}/admin.html`);
+    assert.equal(adminPageRes.status, 200);
+    assert.equal(adminPageRes.headers.get('cache-control'), 'private, no-cache');
 
     const etag = res.headers.get('etag');
     assert.ok(etag);

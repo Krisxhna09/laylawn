@@ -483,7 +483,7 @@ const CACHED_ASSETS = new Map([
     buildCachedAsset(
       fs.readFileSync(path.join(__dirname, 'public', 'index.html')),
       'text/html; charset=utf-8',
-      'public, max-age=60, stale-while-revalidate=300'
+      'public, max-age=0, s-maxage=3600, stale-while-revalidate=300'
     ),
   ],
   [
@@ -491,7 +491,7 @@ const CACHED_ASSETS = new Map([
     buildCachedAsset(
       fs.readFileSync(path.join(__dirname, 'public', 'admin.html')),
       'text/html; charset=utf-8',
-      'no-cache'
+      'private, no-cache'
     ),
   ],
   [
@@ -499,7 +499,7 @@ const CACHED_ASSETS = new Map([
     buildCachedAsset(
       fs.readFileSync(path.join(__dirname, 'data', 'menu-data.js')),
       'application/javascript; charset=utf-8',
-      'public, max-age=3600'
+      'public, max-age=3600, s-maxage=86400'
     ),
   ],
   [
@@ -507,7 +507,7 @@ const CACHED_ASSETS = new Map([
     buildCachedAsset(
       fs.readFileSync(path.join(__dirname, 'node_modules', 'jsqr', 'dist', 'jsQR.js')),
       'application/javascript; charset=utf-8',
-      'public, max-age=86400'
+      'public, max-age=86400, s-maxage=86400'
     ),
   ],
   [
@@ -515,7 +515,7 @@ const CACHED_ASSETS = new Map([
     buildCachedAsset(
       Buffer.from(JSON.stringify({ categories: MENU_DATA, spotlight: SPOTLIGHT_DISHES }), 'utf8'),
       'application/json; charset=utf-8',
-      'public, max-age=300'
+      'public, max-age=60, s-maxage=3600'
     ),
   ],
 ]);
