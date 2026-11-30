@@ -68,6 +68,8 @@
       background-color: #090a0c;
       color: #edeae4;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -76,6 +78,7 @@
       color: #edeae4;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -333,16 +336,16 @@
        2. STICKY GLASSMORPHISM NAVIGATION BAR
        ===================================================================== -->
   <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
-        <div class="w-10 h-10 rounded-full border border-gold-500/45 bg-obsidian-900/90 flex items-center justify-center shadow-gold-sm group-hover:border-gold-400 transition-colors">
-          <svg class="w-5 h-5 text-gold-400" viewBox="0 0 36 36" fill="none">
+      <a href="#home" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gold-500/45 bg-obsidian-900/90 flex items-center justify-center shadow-gold-sm group-hover:border-gold-400 transition-colors">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400" viewBox="0 0 36 36" fill="none">
             <path d="M21 5L11 20H18L15 31L26 15H19L21 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="rgba(212,175,55,0.18)" />
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="block font-display text-sm sm:text-base tracking-[0.22em] text-gold-400 font-semibold uppercase">The Lay Lawn</span>
+          <span class="block font-display text-xs sm:text-base tracking-[0.14em] sm:tracking-[0.22em] text-gold-400 font-semibold uppercase whitespace-nowrap">The Lay Lawn</span>
           <span class="hidden sm:block text-[10px] tracking-[0.26em] uppercase text-stone-400">Kitchen &amp; Garden Lounge</span>
         </div>
       </a>
@@ -436,7 +439,7 @@
   <!-- =====================================================================
        3. HERO SECTION WITH SAKURA PETAL CANVAS & QR DINE-IN BANNER
        ===================================================================== -->
-  <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-20">
+  <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20">
     <canvas id="sakura-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
     <!-- Subtle Watermark Monogram Emblem -->
@@ -529,38 +532,38 @@
 
     <!-- Hero Foreground Content -->
     <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold-500/30 bg-obsidian-900/75 backdrop-blur-md mb-7">
-        <span class="w-2 h-2 rounded-full bg-sakura-400 animate-pulse"></span>
-        <span class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-300 font-medium">Fine Dining &amp; Botanical Sanctuary</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-500/30 bg-obsidian-900/75 backdrop-blur-md mb-5 sm:mb-7 max-w-full">
+        <span class="w-2 h-2 rounded-full bg-sakura-400 animate-pulse shrink-0"></span>
+        <span class="text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.26em] uppercase text-gold-300 font-medium whitespace-nowrap">Fine Dining &amp; Botanical Sanctuary</span>
       </div>
 
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-[0.14em] leading-[1.08] text-gold-foil drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)]">
+      <h1 class="font-display text-[2.25rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-[0.1em] sm:tracking-[0.14em] leading-[1.08] text-gold-foil drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)]">
         THE LAY LAWN
       </h1>
 
-      <div class="flex items-center justify-center gap-3 my-6 max-w-md mx-auto">
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3 my-4 sm:my-6 max-w-md mx-auto">
         <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500/80"></span>
-        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E]"></span>
-        <span class="font-serif italic text-sakura-300 text-sm sm:text-base px-1">Est. Botanical Fine Kitchen</span>
-        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E]"></span>
+        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E] shrink-0"></span>
+        <span class="font-serif italic text-sakura-300 text-xs sm:text-base px-1 whitespace-nowrap">Est. Botanical Fine Kitchen</span>
+        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E] shrink-0"></span>
         <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-500/80"></span>
       </div>
 
-      <p class="font-serif text-lg sm:text-2xl md:text-[1.65rem] text-stone-200/90 max-w-3xl mx-auto leading-relaxed font-normal">
+      <p class="font-serif text-base sm:text-2xl md:text-[1.65rem] text-stone-200/90 max-w-3xl mx-auto leading-relaxed font-normal px-1">
         Where Culinary Heritage Meets Botanical Elegance — Multi-Cuisine Kitchen &amp; Garden Lounge
       </p>
 
       <!-- Live Dine-In QR Gate Status Pill in Hero -->
-      <div id="hero-qr-status-banner" class="mt-6 max-w-2xl mx-auto"></div>
+      <div id="hero-qr-status-banner" class="mt-4 sm:mt-6 max-w-2xl mx-auto"></div>
 
       <!-- Hero CTA Buttons -->
-      <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+      <div class="mt-5 sm:mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
         <a
           href="#menu"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition-all"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-semibold text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.14em] uppercase shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition-all"
         >
           <span>Explore Menu &amp; Order COD</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </a>
@@ -568,7 +571,7 @@
         <button
           id="hero-qr-action-btn"
           type="button"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.1em] sm:tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all"
         >
           <!-- Filled dynamically by updateQrStatusUI() -->
         </button>
@@ -576,9 +579,9 @@
         <button
           type="button"
           data-open-booking
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-gold-400/45 bg-obsidian-900/70 backdrop-blur-md text-gold-300 font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase hover:bg-gold-500/15 hover:border-gold-400 active:scale-[0.98] transition-all"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-4 rounded-full border border-gold-400/45 bg-obsidian-900/70 backdrop-blur-md text-gold-300 font-semibold text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.14em] uppercase hover:bg-gold-500/15 hover:border-gold-400 active:scale-[0.98] transition-all"
         >
-          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <span>Reserve a Table</span>
@@ -586,21 +589,21 @@
       </div>
 
       <!-- Quick Service Highlights -->
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-emeraldChef/20 border border-emeraldChef/40 flex items-center justify-center text-emerald-400">
+      <div class="mt-6 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 max-w-3xl mx-auto">
+        <div class="flex items-center justify-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
+          <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emeraldChef/20 border border-emeraldChef/40 flex items-center justify-center text-emerald-400 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
           </span>
           <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">Zero MSG Kitchen</span>
         </div>
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+        <div class="flex items-center justify-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
+          <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
           </span>
           <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">QR Dine-In Table Ordering</span>
         </div>
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-sakura-400/15 border border-sakura-400/40 flex items-center justify-center text-sakura-300">
+        <div class="flex items-center justify-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
+          <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-sakura-400/15 border border-sakura-400/40 flex items-center justify-center text-sakura-300 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
           </span>
           <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">Cash on Delivery Available</span>
@@ -620,11 +623,11 @@
   <!-- =====================================================================
        4. CHEF'S SIGNATURE SPOTLIGHT (3D TILT CARDS)
        ===================================================================== -->
-  <section id="signatures" class="relative z-20 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="reveal-section mb-12">
-      <p class="text-xs tracking-[0.3em] uppercase text-sakura-300 mb-2 font-medium">Curated House Icons</p>
-      <div class="flex items-center gap-4 sm:gap-6">
-        <h2 class="font-display text-2xl sm:text-4xl tracking-[0.12em] text-stone-100 uppercase whitespace-nowrap">
+  <section id="signatures" class="relative z-20 py-14 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-x-clip">
+    <div class="reveal-section mb-8 sm:mb-12">
+      <p class="text-xs tracking-[0.26em] sm:tracking-[0.3em] uppercase text-sakura-300 mb-2 font-medium">Curated House Icons</p>
+      <div class="flex items-center gap-3 sm:gap-6 min-w-0">
+        <h2 class="font-display text-[1.35rem] sm:text-4xl tracking-[0.08em] sm:tracking-[0.12em] text-stone-100 uppercase sm:whitespace-nowrap leading-snug">
           Chef's Signature Spotlight
         </h2>
         <div class="gold-divider-dot shrink-0"></div>
@@ -727,11 +730,11 @@
     </div>
 
     <!-- Sticky Interactive Controls Bar -->
-    <div id="menu-controls-sticky" class="sticky top-16 sm:top-20 z-30 bg-obsidian-900/92 backdrop-blur-xl border-y border-gold-500/20 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5">
-        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 justify-between">
+    <div id="menu-controls-sticky" class="sticky top-16 sm:top-20 z-30 bg-obsidian-900/92 backdrop-blur-xl border-y border-gold-500/20 py-2.5 sm:py-4 shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2 sm:space-y-3.5">
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2 sm:gap-3 justify-between">
           <div class="relative flex-1 max-w-xl">
-            <svg class="w-4.5 h-4.5 text-gold-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-gold-400/80 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 pointer-events-none" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
@@ -739,7 +742,7 @@
               type="text"
               autocomplete="off"
               placeholder="Search for 'spicy chilli guava'"
-              class="w-full pl-11 pr-10 py-3 rounded-full bg-obsidian-800/95 border border-white/12 text-sm text-stone-100 placeholder-stone-400 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition-all"
+              class="w-full pl-10 sm:pl-11 pr-10 py-2 sm:py-3 rounded-full bg-obsidian-800/95 border border-white/12 text-xs sm:text-sm text-stone-100 placeholder-stone-400 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition-all"
             />
             <button
               id="menu-search-clear"
@@ -943,7 +946,7 @@
   <aside
     id="cart-drawer"
     aria-label="Order Cart and Checkout"
-    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-obsidian-900 border-l border-gold-500/25 shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-obsidian-900 border-l border-gold-500/25 shadow-2xl translate-x-full invisible pointer-events-none transition-all duration-300 ease-out flex flex-col"
   >
     <!-- Drawer Header -->
     <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
@@ -1689,18 +1692,19 @@
         const modeDineinIcon = document.getElementById('mode-tab-dinein-icon');
 
         if (unlocked) {
-          navQrBtn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 text-emerald-300 text-xs font-semibold hover:bg-emeraldChef/30 transition-all';
-          navQrBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Dine-In Unlocked</span>`;
+          navQrBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 text-emerald-300 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-emeraldChef/30 transition-all';
+          navQrBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span><span>Dine-In Ready</span>`;
 
           mobileQrBtn.className = 'flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 text-emerald-300 text-[11px] font-semibold';
           mobileQrBtn.innerHTML = `<span>✓ Dine-In Ready</span>`;
 
-          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 backdrop-blur-md text-emerald-300 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-emeraldChef/30 active:scale-[0.98] transition-all';
+          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 backdrop-blur-md text-emerald-300 font-semibold text-xs sm:text-sm tracking-[0.1em] sm:tracking-[0.12em] uppercase hover:bg-emeraldChef/30 active:scale-[0.98] transition-all';
           heroQrBtn.innerHTML = `<span>✓ Book Dine-In Order (QR Active)</span>`;
 
           heroBanner.innerHTML = `
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-emeraldChef/15 border border-emeraldChef/45 text-xs text-emerald-200 backdrop-blur-md">
-              <span>✓ Restaurant QR Verified (${escapeHTML(state.qrSession.label)}) — Enter your table number in Order Cart to book your meal.</span>
+            <div class="inline-flex items-start sm:items-center gap-2 px-3.5 py-2 rounded-2xl bg-emeraldChef/15 border border-emeraldChef/45 text-[11px] sm:text-xs text-emerald-200 backdrop-blur-md text-left sm:text-center">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 mt-1 sm:mt-0"></span>
+              <span>Restaurant QR Verified (${escapeHTML(state.qrSession.label)}) — Enter your table number in Order Cart to book your meal.</span>
             </div>
           `;
 
@@ -1708,9 +1712,9 @@
             modeDineinIcon.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
           }
         } else {
-          navQrBtn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full border border-sakura-400/45 bg-obsidian-800/90 text-sakura-200 text-xs font-semibold hover:border-sakura-300 hover:bg-sakura-400/15 transition-all';
+          navQrBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-sakura-400/45 bg-obsidian-800/90 text-sakura-200 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 hover:border-sakura-300 hover:bg-sakura-400/15 transition-all';
           navQrBtn.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-sakura-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-sakura-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
             </svg>
             <span>Scan QR</span>`;
@@ -1722,16 +1726,16 @@
             </svg>
             <span>Scan QR (Table)</span>`;
 
-          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all';
+          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.1em] sm:tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all';
           heroQrBtn.innerHTML = `
-            <svg class="w-4 h-4 text-sakura-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-sakura-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <span>Scan QR to Book Table Order</span>`;
 
           heroBanner.innerHTML = `
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-obsidian-900/80 border border-sakura-400/30 text-xs text-stone-300 backdrop-blur-md">
-              <span class="w-2 h-2 rounded-full bg-sakura-400"></span>
+            <div class="inline-flex items-start sm:items-center gap-2 px-3.5 py-2 rounded-2xl bg-obsidian-900/80 border border-sakura-400/30 text-[11px] sm:text-xs text-stone-300 backdrop-blur-md text-left sm:text-center">
+              <span class="w-2 h-2 rounded-full bg-sakura-400 shrink-0 mt-1 sm:mt-0"></span>
               <span>In-restaurant order booking is <strong class="text-sakura-300">locked</strong> until you scan the table QR code &bull; <strong class="text-gold-300">Cash on Delivery</strong> is open!</span>
             </div>
           `;
@@ -2270,14 +2274,14 @@
         return `
           <div class="dish-card card-animate rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5" style="animation-delay: ${delay}ms">
             <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-2.5 min-w-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <div class="flex items-start gap-2.5 min-w-0 flex-1">
                   <div class="mt-1">${getDietIndicatorHTML(item.diet)}</div>
                   <h4 class="font-sans font-bold text-sm sm:text-[15px] text-gold-400 tracking-wide leading-snug uppercase">
                     ${escapeHTML(item.name)}
                   </h4>
                 </div>
-                <span class="shrink-0 font-bold text-sm sm:text-[15px] text-gold-300 whitespace-nowrap">
+                <span class="shrink-0 font-bold text-[13px] sm:text-[15px] text-gold-300 pl-6 sm:pl-0">
                   ${escapeHTML(item.priceDisplay)}
                 </span>
               </div>
@@ -2369,8 +2373,8 @@
             sectionsHTML += `
               <section id="cat-${escapeHTML(category.id)}" data-menu-category="${escapeHTML(category.id)}" class="reveal-section space-y-6 scroll-mt-48">
                 <div>
-                  <div class="flex items-center gap-4 sm:gap-5">
-                    <h3 class="font-display text-2xl sm:text-3xl tracking-[0.12em] text-stone-100 uppercase">
+                  <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+                    <h3 class="font-display text-xl sm:text-3xl tracking-[0.09em] sm:tracking-[0.12em] text-stone-100 uppercase leading-snug">
                       ${escapeHTML(category.title)}
                     </h3>
                     <div class="gold-divider-dot shrink-0"></div>
@@ -2660,12 +2664,14 @@
           updateCartUI();
         }
         document.getElementById('cart-backdrop').classList.remove('opacity-0', 'pointer-events-none');
-        document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        const drawer = document.getElementById('cart-drawer');
+        drawer.classList.remove('translate-x-full', 'invisible', 'pointer-events-none');
       }
 
       function closeCartDrawer() {
         document.getElementById('cart-backdrop').classList.add('opacity-0', 'pointer-events-none');
-        document.getElementById('cart-drawer').classList.add('translate-x-full');
+        const drawer = document.getElementById('cart-drawer');
+        drawer.classList.add('translate-x-full', 'invisible', 'pointer-events-none');
       }
 
       /* -------------------------------------------------------------------
