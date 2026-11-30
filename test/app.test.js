@@ -84,14 +84,26 @@ describe('The Lay Lawn Full-Stack & Security Suite', () => {
     }
   });
 
-  it('serves hardened security headers and blocks directory/stack leakage', async () => {
-    const res = await fetch(`${baseUrl}/`);
+  it('serves hardened security headers, precompressed assets, ETag 304, and blocks stack leakage', async () => {
+    const res = await fetch(`${baseUrl}/`, {
+      headers: { 'Accept-Encoding': 'gzip, br' },
+    });
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('x-powered-by'), null);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(res.headers.get('x-frame-options'), 'DENY');
     assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
     assert.ok(res.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+
+    const etag = res.headers.get('etag');
+    assert.ok(etag);
+    const cached = await fetch(`${baseUrl}/`, { headers: { 'If-None-Match': etag } });
+    assert.equal(cached.status, 304);
+
+    const menuRes = await fetch(`${baseUrl}/api/menu`);
+    assert.equal(menuRes.status, 200);
+    const menuData = await menuRes.json();
+    assert.equal(menuData.categories.length, 16);
 
     const badJson = await fetch(`${baseUrl}/api/orders`, {
       method: 'POST',

@@ -3,6 +3,8 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const http = require('node:http');
+const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const express = require('express');
@@ -30,7 +32,9 @@ if (!fs.existsSync(DB_DIR)) {
    1. SQLITE DATABASE INITIALIZATION & SCHEMA
    ========================================================================= */
 const db = new DatabaseSync(DB_PATH);
-db.exec('PRAGMA journal_mode = WAL;');
+db.exec(
+  'PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000; PRAGMA temp_store = MEMORY;'
+);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (
@@ -427,27 +431,26 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
+const CSP_HEADER = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
-  res.setHeader(
-    'Content-Security-Policy',
-    [
-      "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob:",
-      "connect-src 'self'",
-      "frame-ancestors 'none'",
-      "object-src 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-    ].join('; ')
-  );
+  res.setHeader('Content-Security-Policy', CSP_HEADER);
   if (req.secure) {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
@@ -456,15 +459,99 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '128kb' }));
 
-app.get('/data/menu-data.js', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'data', 'menu-data.js'));
-});
+/**
+ * Pre-compresses hot static & menu payloads in memory (br + gzip) so high-concurrency
+ * bursts never touch disk I/O or burn per-request compression CPU.
+ */
+function buildCachedAsset(buffer, contentType, cacheControl) {
+  const etag = `"${crypto.createHash('sha1').update(buffer).digest('hex').slice(0, 16)}"`;
+  return {
+    contentType,
+    cacheControl,
+    etag,
+    raw: buffer,
+    gzip: zlib.gzipSync(buffer, { level: 6 }),
+    br: zlib.brotliCompressSync(buffer, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+    }),
+  };
+}
 
-app.get('/vendor/jsqr.js', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'node_modules', 'jsqr', 'dist', 'jsQR.js'));
-});
+const CACHED_ASSETS = new Map([
+  [
+    '/',
+    buildCachedAsset(
+      fs.readFileSync(path.join(__dirname, 'public', 'index.html')),
+      'text/html; charset=utf-8',
+      'public, max-age=60, stale-while-revalidate=300'
+    ),
+  ],
+  [
+    '/admin.html',
+    buildCachedAsset(
+      fs.readFileSync(path.join(__dirname, 'public', 'admin.html')),
+      'text/html; charset=utf-8',
+      'no-cache'
+    ),
+  ],
+  [
+    '/data/menu-data.js',
+    buildCachedAsset(
+      fs.readFileSync(path.join(__dirname, 'data', 'menu-data.js')),
+      'application/javascript; charset=utf-8',
+      'public, max-age=3600'
+    ),
+  ],
+  [
+    '/vendor/jsqr.js',
+    buildCachedAsset(
+      fs.readFileSync(path.join(__dirname, 'node_modules', 'jsqr', 'dist', 'jsQR.js')),
+      'application/javascript; charset=utf-8',
+      'public, max-age=86400'
+    ),
+  ],
+  [
+    '/api/menu',
+    buildCachedAsset(
+      Buffer.from(JSON.stringify({ categories: MENU_DATA, spotlight: SPOTLIGHT_DISHES }), 'utf8'),
+      'application/json; charset=utf-8',
+      'public, max-age=300'
+    ),
+  ],
+]);
+CACHED_ASSETS.set('/index.html', CACHED_ASSETS.get('/'));
 
-app.use(express.static(path.join(__dirname, 'public')));
+function serveCachedAsset(asset) {
+  return (req, res) => {
+    res.setHeader('Content-Type', asset.contentType);
+    res.setHeader('Cache-Control', asset.cacheControl);
+    res.setHeader('ETag', asset.etag);
+    res.setHeader('Vary', 'Accept-Encoding');
+
+    if (req.headers['if-none-match'] === asset.etag) {
+      return res.status(304).end();
+    }
+
+    const enc = String(req.headers['accept-encoding'] || '');
+    if (enc.includes('br')) {
+      res.setHeader('Content-Encoding', 'br');
+      return res.send(asset.br);
+    }
+    if (enc.includes('gzip')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      return res.send(asset.gzip);
+    }
+    return res.send(asset.raw);
+  };
+}
+
+app.get('/', serveCachedAsset(CACHED_ASSETS.get('/')));
+app.get('/index.html', serveCachedAsset(CACHED_ASSETS.get('/index.html')));
+app.get('/admin.html', serveCachedAsset(CACHED_ASSETS.get('/admin.html')));
+app.get('/data/menu-data.js', serveCachedAsset(CACHED_ASSETS.get('/data/menu-data.js')));
+app.get('/vendor/jsqr.js', serveCachedAsset(CACHED_ASSETS.get('/vendor/jsqr.js')));
+
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 function requireStaffAuth(req, res, next) {
   if (!STAFF_PIN) {
@@ -570,9 +657,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, restaurant: 'The Lay Lawn', time: new Date().toISOString() });
 });
 
-app.get('/api/menu', (_req, res) => {
-  res.json({ categories: MENU_DATA, spotlight: SPOTLIGHT_DISHES });
-});
+app.get('/api/menu', serveCachedAsset(CACHED_ASSETS.get('/api/menu')));
 
 app.post('/api/qr/verify', qrVerifyLimiter, (req, res) => {
   const rawQr = req.body?.qrContent || req.body?.token || '';
@@ -1103,21 +1188,24 @@ app.use((err, _req, res, _next) => {
 });
 
 function startServer(port = PORT, host = '0.0.0.0') {
-  const server = app.listen(port, host, (err) => {
-    if (err) {
-      if (err.code === 'EADDRINUSE') {
-        console.error(
-          `\n❌ Port ${port} is already in use. Stop the existing server or set a different PORT (e.g. PORT=3001).\n`
-        );
-      } else {
-        console.error('\n❌ Failed to start server:', err);
-      }
-      if (require.main === module) {
-        process.exit(1);
-      }
-      return;
-    }
+  const server = http.createServer(app);
+  server.keepAliveTimeout = 65_000;
+  server.headersTimeout = 66_000;
 
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(
+        `\n❌ Port ${port} is already in use. Stop the existing server or set a different PORT (e.g. PORT=3001).\n`
+      );
+    } else {
+      console.error('\n❌ Failed to start server:', err);
+    }
+    if (require.main === module) {
+      process.exit(1);
+    }
+  });
+
+  server.listen({ port, host, backlog: 2048 }, () => {
     const addr = server.address();
     const actualPort = addr && typeof addr === 'object' ? addr.port : port;
     const origins = getLocalNetworkOrigins(`http://localhost:${actualPort}`, actualPort);
@@ -1125,6 +1213,7 @@ function startServer(port = PORT, host = '0.0.0.0') {
     origins.forEach((url) => console.log(`   → ${url}`));
     console.log(`   → Staff Kitchen & QR Portal: http://localhost:${actualPort}/admin.html\n`);
   });
+
   return server;
 }
 
