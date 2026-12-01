@@ -13,7 +13,7 @@ process.env.DATA_DIR = TEMP_DATA_DIR;
 process.env.STAFF_PIN = 'test-pin-948271';
 process.env.QR_SECRET = 'test-qr-secret-key-for-ci-only';
 
-const { db, startServer } = require('../server');
+const { db, startServer, hashSecretScrypt, verifySecretScrypt } = require('../server');
 
 let server;
 let baseUrl;
@@ -93,8 +93,15 @@ describe('The Lay Lawn Full-Stack & Security Suite', () => {
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(res.headers.get('x-frame-options'), 'DENY');
     assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(res.headers.get('x-dns-prefetch-control'), 'off');
+    assert.equal(res.headers.get('x-permitted-cross-domain-policies'), 'none');
+    assert.equal(res.headers.get('cross-origin-resource-policy'), 'same-origin');
     assert.ok(res.headers.get('cache-control')?.includes('s-maxage=3600'));
     assert.ok(res.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+    assert.ok(res.headers.get('content-security-policy')?.includes("worker-src 'none'"));
+
+    const menuJsRes = await fetch(`${baseUrl}/data/menu-data.js`);
+    assert.equal(menuJsRes.status, 200);
 
     const adminPageRes = await fetch(`${baseUrl}/admin.html`);
     assert.equal(adminPageRes.status, 200);
@@ -152,8 +159,15 @@ describe('The Lay Lawn Full-Stack & Security Suite', () => {
     const unauthDash = await jsonReq('/api/admin/dashboard');
     assert.equal(unauthDash.status, 401);
 
+    // Non-string PIN injection attempt rejected (400)
+    const objPin = await jsonReq('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ pin: { $ne: '' } }),
+    });
+    assert.equal(objPin.status, 400);
+
     // Wrong PIN attempts eventually trigger 429 rate limiting
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       const bad = await jsonReq('/api/admin/login', {
         method: 'POST',
         body: JSON.stringify({ pin: 'wrong-pin' }),
@@ -358,5 +372,103 @@ describe('The Lay Lawn Full-Stack & Security Suite', () => {
     });
     assert.equal(updateRes.status, 200);
     assert.equal(updateRes.data.status, 'seated');
+  });
+
+  it('hashes credentials with unique scrypt salts, blocks exposed files/traversal, enforces strict CORS, and sanitizes form inputs', async () => {
+    // 1. scrypt unique random salt + constant-time verification
+    const hashA = hashSecretScrypt('super-secret-pin');
+    const hashB = hashSecretScrypt('super-secret-pin');
+    assert.ok(hashA.startsWith('scrypt:'));
+    assert.notEqual(hashA, hashB);
+    assert.equal(await verifySecretScrypt('super-secret-pin', hashA), true);
+    assert.equal(await verifySecretScrypt('wrong-pin', hashA), false);
+
+    // 2. Exposed files, dotfiles, internal server/db paths return 404
+    for (const sensitivePath of [
+      '/.env',
+      '/.git/config',
+      '/data/.dev-staff-pin',
+      '/data/laylawn.db',
+      '/server.js',
+      '/package.json',
+      '/package-lock.json',
+      '/README.md',
+      '/..%2fpackage.json',
+    ]) {
+      const probe = await fetch(`${baseUrl}${sensitivePath}`);
+      assert.equal(probe.status, 404, `Expected 404 for ${sensitivePath}`);
+    }
+
+    // Unknown API paths return clean JSON 404 instead of HTML debug pages
+    const api404 = await jsonReq('/api/does-not-exist');
+    assert.equal(api404.status, 404);
+    assert.equal(api404.data.error, 'API endpoint not found.');
+
+    // 3. Strict CORS enforcement: external origins denied (403) without wildcard; same-origin allowed
+    const evilCors = await fetch(`${baseUrl}/api/menu`, {
+      headers: { Origin: 'https://evil-attacker.example' },
+    });
+    assert.equal(evilCors.status, 403);
+    assert.equal(evilCors.headers.get('access-control-allow-origin'), null);
+
+    const evilPreflight = await fetch(`${baseUrl}/api/orders`, {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://evil-attacker.example' },
+    });
+    assert.equal(evilPreflight.status, 403);
+
+    const sameOriginCors = await fetch(`${baseUrl}/api/menu`, {
+      headers: { Origin: baseUrl },
+    });
+    assert.equal(sameOriginCors.status, 200);
+    assert.equal(sameOriginCors.headers.get('access-control-allow-origin'), baseUrl);
+
+    // 4. Form & payload sanitization: rejects non-object body, non-string types, null bytes; cleans control chars
+    const arrayBody = await jsonReq('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify(['unexpected']),
+    });
+    assert.equal(arrayBody.status, 400);
+
+    const objName = await jsonReq('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        orderType: 'delivery',
+        customerName: { $gt: '' },
+        customerPhone: '9876543210',
+        deliveryAddress: '12 Park Street',
+        items: [{ name: 'MARGHERITA', variantLabel: 'Veg', qty: 1 }],
+      }),
+    });
+    assert.equal(objName.status, 400);
+
+    const nullByteNotes = await jsonReq('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        orderType: 'delivery',
+        customerName: 'Neha Das',
+        customerPhone: '9876543210',
+        deliveryAddress: '12 Park Street',
+        notes: 'Ring bell\u0000twice',
+        items: [{ name: 'MARGHERITA', variantLabel: 'Veg', qty: 1 }],
+      }),
+    });
+    assert.equal(nullByteNotes.status, 400);
+
+    const sanitizedOrder = await jsonReq('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        orderType: 'delivery',
+        customerName: '  Neha\tDas  ',
+        customerPhone: '9876543210',
+        deliveryAddress: '12 Park Street\nKolkata',
+        notes: 'Extra\r\nspicy\tplease',
+        items: [{ name: 'MARGHERITA', variantLabel: 'Veg', qty: 1 }],
+      }),
+    });
+    assert.equal(sanitizedOrder.status, 201);
+    assert.equal(sanitizedOrder.data.order.customerName, 'Neha Das');
+    assert.equal(sanitizedOrder.data.order.deliveryAddress, '12 Park Street Kolkata');
+    assert.equal(sanitizedOrder.data.order.notes, 'Extra spicy please');
   });
 });

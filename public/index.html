@@ -1491,7 +1491,30 @@
         try {
           const raw = localStorage.getItem(STORAGE_CART_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter(
+              (item) =>
+                item &&
+                typeof item === 'object' &&
+                typeof item.key === 'string' &&
+                typeof item.name === 'string' &&
+                typeof item.variantLabel === 'string' &&
+                Number.isFinite(Number(item.price)) &&
+                Number(item.price) > 0 &&
+                Number.isInteger(Number(item.qty)) &&
+                Number(item.qty) >= 1 &&
+                Number(item.qty) <= 50
+            )
+            .slice(0, 50)
+            .map((item) => ({
+              key: item.key.slice(0, 180),
+              name: item.name.slice(0, 120),
+              variantLabel: item.variantLabel.slice(0, 80),
+              price: Number(item.price),
+              qty: Number(item.qty),
+              category: typeof item.category === 'string' ? item.category.slice(0, 80) : '',
+            }));
         } catch {
           return [];
         }
@@ -1507,7 +1530,23 @@
         try {
           const raw = localStorage.getItem(STORAGE_RECENT_ORDERS_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter(
+              (o) =>
+                o &&
+                typeof o === 'object' &&
+                typeof o.orderCode === 'string' &&
+                /^LL-[A-Z0-9]{6,10}$/.test(o.orderCode)
+            )
+            .slice(0, 6)
+            .map((o) => ({
+              orderCode: o.orderCode,
+              receiptSig: typeof o.receiptSig === 'string' ? o.receiptSig.slice(0, 128) : '',
+              phone: typeof o.phone === 'string' ? o.phone.slice(0, 24) : '',
+              orderType: o.orderType === 'dine_in' ? 'dine_in' : 'delivery',
+              savedAt: Number.isFinite(Number(o.savedAt)) ? Number(o.savedAt) : 0,
+            }));
         } catch {
           return [];
         }

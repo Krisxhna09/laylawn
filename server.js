@@ -33,8 +33,16 @@ if (!fs.existsSync(DB_DIR)) {
    ========================================================================= */
 const db = new DatabaseSync(DB_PATH);
 db.exec(
-  'PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000; PRAGMA temp_store = MEMORY;'
+  'PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000; PRAGMA temp_store = MEMORY; PRAGMA foreign_keys = ON;'
 );
+if (process.platform !== 'win32') {
+  for (const suffix of ['', '-wal', '-shm']) {
+    try {
+      const target = `${DB_PATH}${suffix}`;
+      if (fs.existsSync(target)) fs.chmodSync(target, 0o600);
+    } catch {}
+  }
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (
@@ -109,32 +117,69 @@ if (IS_PRODUCTION && !process.env.QR_SECRET) {
   );
 }
 
+function hashSecretScrypt(secret) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derivedKey = crypto.scryptSync(String(secret), salt, 64).toString('hex');
+  return `scrypt:${salt}:${derivedKey}`;
+}
+
+async function verifySecretScrypt(candidate, storedHash) {
+  if (typeof candidate !== 'string' || !candidate || typeof storedHash !== 'string') {
+    return false;
+  }
+  const parts = storedHash.split(':');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+  const [, saltHex, hashHex] = parts;
+  if (!/^[a-f0-9]{32}$/i.test(saltHex) || !/^[a-f0-9]{128}$/i.test(hashHex)) {
+    return false;
+  }
+
+  return new Promise((resolve) => {
+    crypto.scrypt(candidate, saltHex, 64, (err, derivedKey) => {
+      if (err) return resolve(false);
+      try {
+        const expected = Buffer.from(hashHex, 'hex');
+        if (expected.length !== derivedKey.length) return resolve(false);
+        resolve(crypto.timingSafeEqual(derivedKey, expected));
+      } catch {
+        resolve(false);
+      }
+    });
+  });
+}
+
 /**
- * Resolves the Staff PIN safely:
- * - In production: requires process.env.STAFF_PIN (fail-closed; zero hardcoded fallback).
- * - In local dev: uses process.env.STAFF_PIN or a locally generated gitignored PIN in DATA_DIR/.dev-staff-pin.
+ * Resolves and scrypt-hashes the Staff PIN once at startup so plaintext PIN never sits in runtime checks:
+ * - Supports pre-hashed STAFF_PIN_HASH (scrypt:<saltHex>:<keyHex>) or raw STAFF_PIN.
+ * - In production: requires STAFF_PIN or STAFF_PIN_HASH (fail-closed; zero hardcoded fallback).
+ * - In local dev: falls back to a locally generated gitignored PIN in DATA_DIR/.dev-staff-pin.
  */
-function resolveStaffPin() {
+function resolveStaffPinHash() {
+  const preHashed = String(process.env.STAFF_PIN_HASH || '').trim();
+  if (/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/i.test(preHashed)) {
+    return preHashed;
+  }
+
   const envPin = String(process.env.STAFF_PIN || '').trim();
-  if (envPin) return envPin;
+  if (envPin) return hashSecretScrypt(envPin);
   if (IS_PRODUCTION) return null;
 
   const devPinFile = path.join(DATA_DIR, '.dev-staff-pin');
   try {
     if (fs.existsSync(devPinFile)) {
       const existing = fs.readFileSync(devPinFile, 'utf8').trim();
-      if (existing) return existing;
+      if (existing) return hashSecretScrypt(existing);
     }
     const generated = crypto.randomInt(100000, 999999).toString();
     fs.writeFileSync(devPinFile, generated, { encoding: 'utf8', mode: 0o600 });
-    return generated;
+    return hashSecretScrypt(generated);
   } catch {
     return null;
   }
 }
 
-const STAFF_PIN = resolveStaffPin();
-if (IS_PRODUCTION && !STAFF_PIN) {
+const STAFF_PIN_HASH = resolveStaffPinHash();
+if (IS_PRODUCTION && !STAFF_PIN_HASH) {
   console.warn(
     '⚠️  Warning: STAFF_PIN environment variable is not set. Staff Portal login (/admin.html) is disabled until STAFF_PIN is configured.'
   );
@@ -279,7 +324,7 @@ function createStaffSessionToken() {
 }
 
 function verifyStaffSessionToken(token) {
-  if (!STAFF_PIN) return null;
+  if (!STAFF_PIN_HASH) return null;
   const parts = String(token || '').trim().split('.');
   if (parts.length !== 2) return null;
   const [encoded, sig] = parts;
@@ -307,7 +352,12 @@ function parseCookies(cookieHeader) {
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    if (key) map.set(key, decodeURIComponent(val));
+    if (!key) continue;
+    try {
+      map.set(key, decodeURIComponent(val));
+    } catch {
+      // Ignore malformed percent-encoded cookie values
+    }
   }
   return map;
 }
@@ -405,6 +455,7 @@ function createRateLimiter({ windowMs, max, keyPrefix }) {
   };
 }
 
+const apiLimiter = createRateLimiter({ windowMs: 60_000, max: 300, keyPrefix: 'api' });
 const loginLimiter = createRateLimiter({ windowMs: 15 * 60_000, max: 5, keyPrefix: 'login' });
 const qrVerifyLimiter = createRateLimiter({ windowMs: 5 * 60_000, max: 30, keyPrefix: 'qr' });
 const orderLimiter = createRateLimiter({ windowMs: 10 * 60_000, max: 25, keyPrefix: 'order' });
@@ -429,7 +480,16 @@ if (existingQrCount === 0) {
    ========================================================================= */
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', 1);
+app.set('env', IS_PRODUCTION ? 'production' : 'development');
+app.set('trust proxy', process.env.TRUST_PROXY !== undefined ? Number(process.env.TRUST_PROXY) || 1 : 1);
+
+const ALLOWED_CORS_ORIGINS = new Set(
+  [process.env.PUBLIC_URL, ...String(process.env.CORS_ORIGIN || '').split(',')]
+    .map((o) => normalizeHttpOrigin(o))
+    .filter(Boolean)
+);
+
+const BLOCKED_PATH_RE = /(?:^|\/)\.|%00|\0|\.\.|\/(?:server\.js|package(?:-lock)?\.json|dockerfile|entrypoint\.sh|readme\.md|test\/.*)$|\.(?:db|db-shm|db-wal|sqlite|sqlite3|env|sql|log|bak|pem|key|crt)$/i;
 
 const CSP_HEADER = [
   "default-src 'self'",
@@ -437,7 +497,9 @@ const CSP_HEADER = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
   "connect-src 'self'",
+  "worker-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -448,7 +510,10 @@ app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-DNS-Prefetch-Control', 'off');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
   res.setHeader('Content-Security-Policy', CSP_HEADER);
   if (req.secure) {
@@ -457,6 +522,53 @@ app.use((req, res, next) => {
   next();
 });
 
+// Block dotfiles, internal databases, backups, and sensitive config paths before static/routes
+app.use((req, res, next) => {
+  let decodedPath = req.path;
+  try {
+    decodedPath = decodeURIComponent(req.path);
+  } catch {
+    return res.status(400).json({ error: 'Malformed request path.' });
+  }
+  if (BLOCKED_PATH_RE.test(decodedPath) || BLOCKED_PATH_RE.test(req.path)) {
+    return res.status(404).type('text/plain').send('Not Found');
+  }
+  next();
+});
+
+// Strict same-origin / allowlisted CORS enforcement (no wildcard *)
+app.use((req, res, next) => {
+  const originHeader = req.headers.origin;
+  if (!originHeader) {
+    return next();
+  }
+
+  const reqOrigin = normalizeHttpOrigin(originHeader);
+  const hostHeader = req.get('host');
+  const currentServerOrigin = hostHeader ? normalizeHttpOrigin(`${req.protocol}://${hostHeader}`) : null;
+  const isAllowed = Boolean(
+    reqOrigin && ((currentServerOrigin && reqOrigin === currentServerOrigin) || ALLOWED_CORS_ORIGINS.has(reqOrigin))
+  );
+
+  if (!isAllowed) {
+    if (req.path.startsWith('/api') || req.method === 'OPTIONS') {
+      return res.status(403).json({ error: 'Forbidden: Cross-origin request denied.' });
+    }
+    return next();
+  }
+
+  res.setHeader('Access-Control-Allow-Origin', reqOrigin);
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-LayLawn-Admin, X-QR-Session');
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+  next();
+});
+
+app.use('/api', apiLimiter);
 app.use(express.json({ limit: '128kb' }));
 
 /**
@@ -551,10 +663,10 @@ app.get('/admin.html', serveCachedAsset(CACHED_ASSETS.get('/admin.html')));
 app.get('/data/menu-data.js', serveCachedAsset(CACHED_ASSETS.get('/data/menu-data.js')));
 app.get('/vendor/jsqr.js', serveCachedAsset(CACHED_ASSETS.get('/vendor/jsqr.js')));
 
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', dotfiles: 'deny', index: false }));
 
 function requireStaffAuth(req, res, next) {
-  if (!STAFF_PIN) {
+  if (!STAFF_PIN_HASH) {
     return res.status(503).json({
       error: 'Staff Portal is disabled until STAFF_PIN is configured on the server.',
     });
@@ -576,6 +688,23 @@ function requireStaffAuth(req, res, next) {
 
   req.staffSession = session;
   next();
+}
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+/**
+ * Validates and sanitizes form/API strings: rejects non-strings and strips ASCII control chars.
+ */
+function sanitizeStringInput(val, maxLen = 120) {
+  if (val === undefined || val === null) return '';
+  if (typeof val !== 'string' || val.includes('\0')) return null;
+  return val
+    .replace(/[\u0001-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
 }
 
 function normalizePhoneDigits(phone) {
@@ -660,8 +789,11 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/menu', serveCachedAsset(CACHED_ASSETS.get('/api/menu')));
 
 app.post('/api/qr/verify', qrVerifyLimiter, (req, res) => {
-  const rawQr = req.body?.qrContent || req.body?.token || '';
-  if (typeof rawQr !== 'string' || rawQr.length > 512) {
+  if (!isPlainObject(req.body)) {
+    return res.status(400).json({ unlocked: false, error: 'Invalid request body.' });
+  }
+  const rawQr = req.body.qrContent ?? req.body.token ?? '';
+  if (typeof rawQr !== 'string' || rawQr.includes('\0') || rawQr.length > 512) {
     return res.status(400).json({ unlocked: false, error: 'Invalid QR payload.' });
   }
 
@@ -688,7 +820,15 @@ app.post('/api/qr/verify', qrVerifyLimiter, (req, res) => {
 });
 
 app.post('/api/qr/validate-session', (req, res) => {
-  const token = req.body?.sessionToken || req.headers['x-qr-session'] || '';
+  if (req.body !== undefined && !isPlainObject(req.body)) {
+    return res.status(400).json({ unlocked: false, error: 'Invalid request body.' });
+  }
+  const token =
+    typeof req.body?.sessionToken === 'string'
+      ? req.body.sessionToken
+      : typeof req.headers['x-qr-session'] === 'string'
+        ? req.headers['x-qr-session']
+        : '';
   const payload = verifyQrSessionToken(token);
   if (!payload) {
     return res.json({ unlocked: false });
@@ -704,6 +844,9 @@ app.post('/api/qr/validate-session', (req, res) => {
 });
 
 app.post('/api/orders', orderLimiter, (req, res) => {
+  if (!isPlainObject(req.body)) {
+    return res.status(400).json({ error: 'Invalid JSON request object.' });
+  }
   const {
     orderType,
     tableNumber,
@@ -715,7 +858,7 @@ app.post('/api/orders', orderLimiter, (req, res) => {
     cashChangeNote,
     notes,
     items,
-  } = req.body || {};
+  } = req.body;
 
   if (orderType !== 'dine_in' && orderType !== 'delivery') {
     return res.status(400).json({ error: 'Invalid order type. Must be dine_in or delivery.' });
@@ -723,7 +866,12 @@ app.post('/api/orders', orderLimiter, (req, res) => {
 
   let verifiedQrSession = null;
   if (orderType === 'dine_in') {
-    const token = qrSessionToken || req.headers['x-qr-session'] || '';
+    const token =
+      typeof qrSessionToken === 'string'
+        ? qrSessionToken
+        : typeof req.headers['x-qr-session'] === 'string'
+          ? req.headers['x-qr-session']
+          : '';
     verifiedQrSession = verifyQrSessionToken(token);
     if (!verifiedQrSession) {
       return res.status(403).json({
@@ -742,10 +890,16 @@ app.post('/api/orders', orderLimiter, (req, res) => {
   let totalItemCount = 0;
 
   for (const rawItem of items) {
-    const name = String(rawItem?.name || '').trim();
-    const variantLabel = String(rawItem?.variantLabel || '').trim();
-    const qty = Number(rawItem?.qty);
+    if (!isPlainObject(rawItem)) {
+      return res.status(400).json({ error: 'Invalid cart item payload.' });
+    }
+    const name = sanitizeStringInput(rawItem.name, 120);
+    const variantLabel = sanitizeStringInput(rawItem.variantLabel, 80);
+    const qty = Number(rawItem.qty);
 
+    if (name === null || variantLabel === null) {
+      return res.status(400).json({ error: 'Invalid cart item field.' });
+    }
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
       return res.status(400).json({ error: `Invalid quantity for "${name || 'item'}".` });
     }
@@ -770,8 +924,11 @@ app.post('/api/orders', orderLimiter, (req, res) => {
     });
   }
 
-  const cleanName = String(customerName || '').trim();
-  const cleanPhone = String(customerPhone || '').trim();
+  const cleanName = sanitizeStringInput(customerName, 80);
+  const cleanPhone = sanitizeStringInput(customerPhone, 24);
+  if (cleanName === null || cleanPhone === null) {
+    return res.status(400).json({ error: 'Invalid customer contact format.' });
+  }
   const phoneDigits = normalizePhoneDigits(cleanPhone);
 
   if (cleanName.length < 2 || cleanName.length > 80) {
@@ -788,22 +945,32 @@ app.post('/api/orders', orderLimiter, (req, res) => {
   let paymentMethod = 'COD';
 
   if (orderType === 'dine_in') {
-    cleanTable = String(tableNumber || '').trim();
-    if (!/^[A-Za-z0-9\s\-_#]{1,24}$/.test(cleanTable)) {
+    const tableVal = sanitizeStringInput(tableNumber, 24);
+    if (tableVal === null || !/^[A-Za-z0-9\s\-_#]{1,24}$/.test(tableVal)) {
       return res.status(400).json({ error: 'Please enter a valid table number (letters/numbers only).' });
     }
+    cleanTable = tableVal;
     paymentMethod = 'CASH_AT_TABLE';
   } else {
-    cleanAddress = String(deliveryAddress || '').trim();
-    cleanLandmark = String(deliveryLandmark || '').trim().slice(0, 120);
-    cleanChangeNote = String(cashChangeNote || '').trim().slice(0, 60);
-    if (cleanAddress.length < 6 || cleanAddress.length > 300) {
+    const addrVal = sanitizeStringInput(deliveryAddress, 300);
+    const landmarkVal = sanitizeStringInput(deliveryLandmark, 120);
+    const changeVal = sanitizeStringInput(cashChangeNote, 60);
+    if (addrVal === null || landmarkVal === null || changeVal === null) {
+      return res.status(400).json({ error: 'Invalid delivery field format.' });
+    }
+    if (addrVal.length < 6 || addrVal.length > 300) {
       return res.status(400).json({ error: 'Please enter a complete delivery address for Cash on Delivery.' });
     }
+    cleanAddress = addrVal;
+    cleanLandmark = landmarkVal;
+    cleanChangeNote = changeVal;
     paymentMethod = 'COD';
   }
 
-  const cleanNotes = String(notes || '').trim().slice(0, 250);
+  const cleanNotes = sanitizeStringInput(notes, 250);
+  if (cleanNotes === null) {
+    return res.status(400).json({ error: 'Invalid order notes format.' });
+  }
   const gstAmount = Math.round(subtotal * 0.05);
   const deliveryFee = orderType === 'delivery' ? (subtotal >= 499 ? 0 : 40) : 0;
   const totalAmount = subtotal + gstAmount + deliveryFee;
@@ -849,9 +1016,15 @@ app.post('/api/orders', orderLimiter, (req, res) => {
 });
 
 app.get('/api/orders/track', trackLimiter, (req, res) => {
-  const code = String(req.query.code || '').trim().toUpperCase();
-  const phoneInput = normalizePhoneDigits(req.query.phone || '');
-  const receiptSig = String(req.query.sig || '').trim();
+  const codeRaw = sanitizeStringInput(req.query.code, 24);
+  const phoneRaw = sanitizeStringInput(req.query.phone, 24);
+  const sigRaw = sanitizeStringInput(req.query.sig, 128);
+  if (codeRaw === null || phoneRaw === null || sigRaw === null) {
+    return res.status(400).json({ error: 'Invalid query parameters.' });
+  }
+  const code = codeRaw.toUpperCase();
+  const phoneInput = normalizePhoneDigits(phoneRaw);
+  const receiptSig = sigRaw;
 
   if (!/^LL-[A-Z0-9]{6,10}$/.test(code)) {
     return res.status(400).json({ error: 'Valid Order ID is required.' });
@@ -878,14 +1051,28 @@ app.get('/api/orders/track', trackLimiter, (req, res) => {
 });
 
 app.post('/api/reservations', orderLimiter, (req, res) => {
-  const { customerName, customerPhone, date, timeSlot, guests, seating, shortlist } = req.body || {};
+  if (!isPlainObject(req.body)) {
+    return res.status(400).json({ error: 'Invalid JSON request object.' });
+  }
+  const { customerName, customerPhone, date, timeSlot, guests, seating, shortlist } = req.body;
 
-  const cleanName = String(customerName || '').trim();
-  const cleanPhone = String(customerPhone || '').trim();
-  const cleanDate = String(date || '').trim();
-  const cleanTime = String(timeSlot || '').trim();
-  const cleanGuests = String(guests || '').trim();
-  const cleanSeating = String(seating || '').trim();
+  const cleanName = sanitizeStringInput(customerName, 80);
+  const cleanPhone = sanitizeStringInput(customerPhone, 24);
+  const cleanDate = sanitizeStringInput(date, 20);
+  const cleanTime = sanitizeStringInput(timeSlot, 20);
+  const cleanGuests = sanitizeStringInput(guests, 40);
+  const cleanSeating = sanitizeStringInput(seating, 40);
+
+  if (
+    cleanName === null ||
+    cleanPhone === null ||
+    cleanDate === null ||
+    cleanTime === null ||
+    cleanGuests === null ||
+    cleanSeating === null
+  ) {
+    return res.status(400).json({ error: 'Invalid reservation field format.' });
+  }
 
   if (cleanName.length < 2 || cleanName.length > 80) {
     return res.status(400).json({ error: 'Please enter your full name.' });
@@ -899,7 +1086,7 @@ app.post('/api/reservations', orderLimiter, (req, res) => {
   if (!ALLOWED_RESERVATION_SLOTS.has(cleanTime)) {
     return res.status(400).json({ error: 'Please select a valid time slot.' });
   }
-  if (!cleanGuests || cleanGuests.length > 40) {
+  if (!/^[A-Za-z0-9+\s()-]{1,40}$/.test(cleanGuests)) {
     return res.status(400).json({ error: 'Please select party size.' });
   }
   if (!ALLOWED_RESERVATION_SEATING.has(cleanSeating)) {
@@ -909,10 +1096,18 @@ app.post('/api/reservations', orderLimiter, (req, res) => {
   const safeShortlist = [];
   if (Array.isArray(shortlist)) {
     for (const item of shortlist.slice(0, 30)) {
-      const name = String(item?.name || '').trim();
-      const variantLabel = String(item?.variantLabel || '').trim();
-      const qty = Number(item?.qty);
-      if (PRICE_LOOKUP.has(`${name}__${variantLabel}`) && Number.isInteger(qty) && qty >= 1 && qty <= 50) {
+      if (!isPlainObject(item)) continue;
+      const name = sanitizeStringInput(item.name, 120);
+      const variantLabel = sanitizeStringInput(item.variantLabel, 80);
+      const qty = Number(item.qty);
+      if (
+        name !== null &&
+        variantLabel !== null &&
+        PRICE_LOOKUP.has(`${name}__${variantLabel}`) &&
+        Number.isInteger(qty) &&
+        qty >= 1 &&
+        qty <= 50
+      ) {
         safeShortlist.push({ name, variantLabel, qty });
       }
     }
@@ -958,7 +1153,7 @@ app.post('/api/reservations', orderLimiter, (req, res) => {
    5. STAFF KITCHEN, COD DISPATCH & QR CODE STUDIO API
    ========================================================================= */
 app.get('/api/admin/session', (req, res) => {
-  if (!STAFF_PIN) {
+  if (!STAFF_PIN_HASH) {
     return res.json({ authenticated: false, configured: false });
   }
   const token = getStaffTokenFromRequest(req);
@@ -966,16 +1161,20 @@ app.get('/api/admin/session', (req, res) => {
   res.json({ authenticated: valid, configured: true });
 });
 
-app.post('/api/admin/login', loginLimiter, (req, res) => {
-  if (!STAFF_PIN) {
+app.post('/api/admin/login', loginLimiter, async (req, res) => {
+  if (!STAFF_PIN_HASH) {
     return res.status(503).json({
       ok: false,
       error: 'Staff Portal is disabled until STAFF_PIN is configured on the server.',
     });
   }
 
-  const pin = String(req.body?.pin || '').trim();
-  if (!pin || pin.length > 64 || !safeEqual(pin, STAFF_PIN)) {
+  if (!isPlainObject(req.body) || typeof req.body.pin !== 'string') {
+    return res.status(400).json({ ok: false, error: 'Please enter your Staff PIN.' });
+  }
+
+  const pin = req.body.pin.trim();
+  if (!pin || pin.length > 64 || !(await verifySecretScrypt(pin, STAFF_PIN_HASH))) {
     return res.status(401).json({ ok: false, error: 'Incorrect Staff PIN.' });
   }
 
@@ -1095,10 +1294,22 @@ app.patch('/api/admin/reservations/:refCode/status', requireStaffAuth, (req, res
 });
 
 app.post('/api/admin/qr/generate', requireStaffAuth, async (req, res) => {
-  const label = (String(req.body?.label || '').trim() || 'Restaurant Table QR').slice(0, 80);
-  const zone = (String(req.body?.zone || '').trim() || 'Main Dining').slice(0, 80);
-  const presetTable = String(req.body?.presetTable || '').trim().slice(0, 20);
-  const requestedBase = req.body?.baseUrl || `${req.protocol}://${req.get('host')}`;
+  if (req.body !== undefined && !isPlainObject(req.body)) {
+    return res.status(400).json({ error: 'Invalid request body.' });
+  }
+  const rawLabel = sanitizeStringInput(req.body?.label, 80);
+  const rawZone = sanitizeStringInput(req.body?.zone, 80);
+  const rawPresetTable = sanitizeStringInput(req.body?.presetTable, 20);
+  if (rawLabel === null || rawZone === null || rawPresetTable === null) {
+    return res.status(400).json({ error: 'Invalid QR metadata field format.' });
+  }
+  const label = rawLabel || 'Restaurant Table QR';
+  const zone = rawZone || 'Main Dining';
+  const presetTable = rawPresetTable;
+  if (presetTable && !/^[A-Za-z0-9\s\-_#]{1,20}$/.test(presetTable)) {
+    return res.status(400).json({ error: 'Invalid preset table format.' });
+  }
+  const requestedBase = req.body?.baseUrl ?? `${req.protocol}://${req.get('host')}`;
   const baseUrl = normalizeHttpOrigin(requestedBase);
 
   if (!baseUrl) {
@@ -1178,12 +1389,20 @@ app.patch('/api/admin/qr/:id/toggle', requireStaffAuth, (req, res) => {
   res.json({ id: qrId, isActive: nextState === 1 });
 });
 
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+app.use((_req, res) => {
+  res.status(404).type('text/plain').send('Not Found');
+});
+
 /* Error handler: never leak stack traces or internal errors to clients */
 app.use((err, _req, res, _next) => {
   if (err && err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Invalid JSON request body.' });
   }
-  console.error('Unhandled error:', err);
+  console.error('Unhandled error:', IS_PRODUCTION ? err?.message || 'Internal error' : err);
   res.status(500).json({ error: 'Internal server error.' });
 });
 
@@ -1221,4 +1440,4 @@ if (require.main === module) {
   startServer();
 }
 
-module.exports = { app, db, startServer };
+module.exports = { app, db, startServer, hashSecretScrypt, verifySecretScrypt };
