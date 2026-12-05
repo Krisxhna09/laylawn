@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Lay Lawn — Fine Dining &amp; Botanical Garden Lounge</title>
+  <title>The Lay Lawn — Multi-Cuisine Kitchen &amp; Garden Lounge, Kolkata</title>
+  <meta name="description" content="The Lay Lawn, Kolkata: clay oven, Tangra wok and a continental kitchen under one sky. No added MSG. Reserve a table, browse the menu or order Cash on Delivery." />
+  <meta name="theme-color" content="#0b0a08" />
 
-  <!-- Google Fonts: Regal Serif & Modern Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" href="/assets/fonts/Trirong-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/ZalandoSans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/plates/hero-photo.png" as="image" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN (used by the cart, checkout and modal markup) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,38 +19,38 @@
         extend: {
           colors: {
             obsidian: {
-              950: '#07080A',
-              900: '#090A0C',
-              850: '#0E1014',
-              800: '#111216',
-              700: '#191C22',
-              600: '#242832',
+              950: '#0b0a08',
+              900: '#0f0e0b',
+              850: '#13120e',
+              800: '#191712',
+              700: '#231f18',
+              600: '#2f2a20',
             },
             gold: {
-              300: '#F7DF9C',
-              400: '#F0C75E',
-              500: '#D4AF37',
-              600: '#B08D27',
-              700: '#856819',
+              300: '#f0d995',
+              400: '#e4c061',
+              500: '#d2aa48',
+              600: '#a98634',
+              700: '#7a6024',
             },
             sakura: {
-              200: '#FADCE5',
-              300: '#F5B0C4',
-              400: '#E88BA4',
-              500: '#D46684',
+              200: '#efe6d2',
+              300: '#dccda8',
+              400: '#bca97f',
+              500: '#988660',
             },
-            emeraldChef: '#2D8A56',
-            chiliRed: '#E04848',
+            emeraldChef: '#3f8f5c',
+            chiliRed: '#d9453b',
           },
           fontFamily: {
-            display: ['Cinzel', 'serif'],
-            serif: ['Cormorant Garamond', 'serif'],
-            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Trirong', 'Georgia', 'serif'],
+            serif: ['Trirong', 'Georgia', 'serif'],
+            sans: ['"Zalando Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            'gold-glow': '0 0 28px rgba(212, 175, 55, 0.22)',
-            'gold-sm': '0 0 14px rgba(212, 175, 55, 0.16)',
-            'sakura-glow': '0 0 32px rgba(232, 139, 164, 0.2)',
+            'gold-glow': '0 10px 30px -12px rgba(228, 192, 97, 0.45)',
+            'gold-sm': '0 6px 18px -10px rgba(228, 192, 97, 0.5)',
+            'sakura-glow': '0 10px 30px -12px rgba(220, 205, 168, 0.35)',
           },
         },
       },
@@ -60,833 +58,452 @@
   </script>
 
   <style>
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:300;font-display:swap;src:url('/assets/fonts/ZalandoSans-300-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:300;font-display:swap;src:url('/assets/fonts/ZalandoSans-300-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/ZalandoSans-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/ZalandoSans-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/ZalandoSans-500-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/ZalandoSans-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/ZalandoSans-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Zalando Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/ZalandoSans-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+@font-face{font-family:'Trirong';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/Trirong-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Trirong';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/Trirong-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Trirong';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/Trirong-500-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Trirong';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/Trirong-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Trirong';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/Trirong-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Trirong';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/Trirong-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
     :root {
       color-scheme: dark;
+      --ink: #0b0a08;
+      --ink-2: #100f0c;
+      --ink-3: #191712;
+      --brass: #e4c061;
+      --brass-deep: #b8953f;
+      --brass-soft: rgba(228, 192, 97, 0.14);
+      --ivory: #f3efe6;
+      --stone: #b9b2a3;
+      --stone-dim: #8c8574;
+      --line: rgba(228, 192, 97, 0.22);
+      --hair: rgba(243, 239, 230, 0.1);
+      --veg: #3fae62;
+      --nonveg: #d9453b;
+      --serif: 'Trirong', Georgia, serif;
+      --sans: 'Zalando Sans', system-ui, sans-serif;
+      --nav-h: 80px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    html,
-    body {
-      background-color: #090a0c;
-      color: #edeae4;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+    html { scroll-behavior: smooth; }
+    html, body {
+      background-color: var(--ink);
+      color: var(--ivory);
+      font-family: var(--sans);
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: rgba(228, 192, 97, 0.32); color: #fff7df; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+    input, select, textarea { caret-color: var(--brass); }
 
-    .slate-marble-bg {
-      background-color: #090a0c;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(212, 175, 55, 0.055), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 88% 85%, rgba(232, 139, 164, 0.065), transparent 55%),
-        radial-gradient(ellipse 50% 40% at 50% 45%, rgba(45, 138, 86, 0.03), transparent 65%),
-        linear-gradient(125deg, rgba(255, 255, 255, 0.018) 0%, transparent 35%, rgba(255, 255, 255, 0.014) 52%, transparent 72%, rgba(212, 175, 55, 0.015) 100%);
-    }
+    /* Kept from the previous build: modal titles used foil text; render as flat brass. */
+    .text-gold-foil { color: var(--brass); }
 
-    .noise-overlay {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.038;
-      mix-blend-mode: overlay;
-    }
+    /* ================= NAV ================= */
+    #main-navbar { height: var(--nav-h); transition: background-color .4s ease, border-color .4s ease, backdrop-filter .4s ease; }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 3.39vw; }
+    .brand { display: inline-flex; align-items: center; gap: 0.95vw; color: var(--brass); text-decoration: none; }
+    .brand-mark { width: clamp(34px, 3.26vw, 50px); height: clamp(34px, 3.26vw, 50px); }
+    .brand-word { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.21vw, 34px); letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 46px); }
+    .nav-link { font-size: clamp(14px, 1.02vw, 16px); letter-spacing: -0.005em; color: var(--ivory); text-decoration: none; background: none; border: 0; cursor: pointer; padding: 6px 0; position: relative; font-family: var(--sans); }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
+    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+    .nav-link .count { display: inline-flex; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 999px; background: var(--brass); color: var(--ink); font-size: 11px; font-weight: 600; align-items: center; justify-content: center; vertical-align: 2px; }
+    .nav-link .count[data-zero="true"] { display: none; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; min-width: clamp(112px, 8.85vw, 136px); height: clamp(42px, 3.25vw, 50px); padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--brass); color: var(--brass); background: rgba(11, 10, 8, 0.35); font-size: clamp(14px, 1.02vw, 16px); font-family: var(--sans); cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+    .btn-outline:hover { background: var(--brass); color: var(--ink); }
+    .nav-burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--line); color: var(--ivory); background: rgba(11,10,8,.5); }
 
-    #intro-reveal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: radial-gradient(circle at center, #14161c 0%, #07080a 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
-    }
-    #intro-reveal.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .intro-emblem {
-      animation: introPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .intro-ring {
-      stroke-dasharray: 290;
-      stroke-dashoffset: 290;
-      animation: drawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes introPop {
-      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes drawStroke {
-      to { stroke-dashoffset: 0; }
-    }
+    /* ================= HERO ================= */
+    .hero { position: relative; height: max(64.45vh, 560px); overflow: hidden; isolation: isolate; }
+    .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: -2; transform-origin: 62% 40%; animation: heroSettle 1.2s var(--ease-out) both; }
+    .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(8,7,5,.55) 0%, rgba(8,7,5,.25) 30%, rgba(8,7,5,0) 50%),
+        linear-gradient(180deg, rgba(8,7,5,.55) 0%, rgba(8,7,5,0) 18%, rgba(8,7,5,0) 62%, rgba(8,7,5,.6) 100%); }
+    .hero-copy { position: absolute; left: 4.95vw; top: calc(29.6 / 64.45 * 100%); }
+    .hero-title { margin: 0; font-family: var(--serif); font-weight: 600; color: var(--brass); font-size: clamp(58px, 6.85vw, 112px); line-height: 0.8; letter-spacing: -0.04em; text-transform: uppercase; }
+    .hero-title .line { display: block; overflow: hidden; padding-top: 0.04em; }
+    .hero-title .line:first-child { font-size: 0.79em; line-height: 0.9; margin-bottom: -0.02em; }
+    .hero-title .line > span { display: inline-block; animation: riseIn 1.4s var(--ease-out) both; }
+    .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
+    .hero-desc { margin: clamp(10px, 0.9vw, 14px) 0 0; font-size: clamp(18px, 1.45vw, 22px); font-weight: 400; color: #fbf8f1; letter-spacing: -0.012em; animation: fadeUp .7s .25s var(--ease-out) both; }
+    .hero-sub { margin: 0.2em 0 0; font-size: clamp(15px, 1.1vw, 17px); font-weight: 400; color: #f3eee4; letter-spacing: -0.01em; animation: fadeUp .7s .32s var(--ease-out) both; }
 
-    .text-gold-foil {
-      background: linear-gradient(135deg, #f9e4a7 0%, #d4af37 45%, #f0c75e 72%, #b08d27 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+    .booking-bar { position: absolute; left: 4.17vw; right: 4.17vw; top: calc(55.27 / 64.45 * 100%); height: clamp(72px, 5.34vw, 84px);
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto 1fr; align-items: center;
+      border: 1px solid rgba(228, 192, 97, 0.8); border-radius: 12px; background: rgba(9, 8, 6, 0.82);
+      box-shadow: 0 24px 48px -24px rgba(0,0,0,.9);
+      animation: barIn .6s .1s var(--ease-out) both; }
+    .bk-field { position: relative; display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 1.9vw 0 2.2vw; border-right: 1px solid var(--hair); }
+    .bk-field svg.ic { width: 24px; height: 24px; color: var(--brass); flex: none; }
+    .bk-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .bk-label { font-size: 13px; color: #ddd6c8; line-height: 1.25; letter-spacing: -0.005em; }
+    .bk-value { font-size: clamp(15px, 1.08vw, 17px); color: #fff; line-height: 1.4; white-space: nowrap; letter-spacing: -0.01em; }
+    .bk-chev { width: 14px; height: 14px; color: var(--ivory); flex: none; }
+    .bk-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+    .bk-field:focus-within { background: rgba(228,192,97,.06); }
+    .bk-field:focus-within .bk-chev { color: var(--brass); }
+    .bk-cta { padding: 0 1.75vw; }
+    .btn-solid { display: inline-flex; align-items: center; justify-content: center; width: clamp(190px, 14.7vw, 226px); height: clamp(44px, 3.15vw, 48px); border-radius: 999px; border: 0; background: var(--brass); color: #16130c; font-family: var(--sans); font-weight: 500; font-size: clamp(15px, 1.12vw, 17px); letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 10px 22px -12px rgba(0,0,0,.8); transition: background-color .3s ease, transform .3s var(--ease-out), box-shadow .3s ease; }
+    .btn-solid:hover { background: #efcf78; transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(0,0,0,.85); }
+    .btn-solid:active { transform: translateY(0); }
+    .bk-hours { height: 60%; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--hair); font-size: clamp(14px, 1.02vw, 16px); letter-spacing: -0.01em; color: #fff; padding: 0 1.5vw; white-space: nowrap; }
+    .hero-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #8a6f2e; transform-origin: left; animation: drawRule .9s .3s var(--ease-out) both; }
 
-    .gold-divider-line {
-      position: relative;
-      height: 1.5px;
-      flex: 1;
-      overflow: hidden;
-    }
-    .gold-divider-line::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #f0c75e 0%, #d4af37 55%, rgba(212, 175, 55, 0.08) 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-visible .gold-divider-line::after {
-      transform: scaleX(1);
-    }
-    .gold-divider-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 9999px;
-      background: #f0c75e;
-      box-shadow: 0 0 12px rgba(240, 199, 94, 0.85), 0 0 24px rgba(212, 175, 55, 0.45);
-      transform: scale(0);
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .reveal-visible .gold-divider-dot {
-      transform: scale(1);
-    }
+    /* ================= MENU ================= */
+    .menu-wrap { display: grid; grid-template-columns: 14.32vw 1fr; column-gap: 0; padding: calc(3.32vh + 0px) 4.17vw 8rem; position: relative; }
+    .rail { position: sticky; top: calc(var(--nav-h) + 16px); align-self: start; max-height: calc(100vh - var(--nav-h) - 32px); overflow-y: auto; scrollbar-width: none; padding-right: 0; }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail-list { position: relative; list-style: none; margin: 0; padding: 0; }
+    .rail-marker { position: absolute; left: 0; right: 0; top: 0; height: 36px; background: linear-gradient(90deg, rgba(228,192,97,.2), rgba(228,192,97,.07)); border-left: 3px solid var(--brass); pointer-events: none; transition: transform .38s var(--ease-out), height .38s var(--ease-out), opacity .3s ease; }
+    .cat-pill { position: relative; display: block; width: 100%; text-align: left; height: 31.3px; padding: 0 0 0 20px; background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: clamp(14px, 1.02vw, 16px); letter-spacing: -0.01em; color: #e7e1d4; transition: color .3s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-pill:first-child { height: 36px; }
+    .cat-pill:hover { color: #fff; }
+    .cat-pill[aria-current="true"] { color: var(--brass); }
+    .menu-main { border-left: 1px solid var(--hair); margin-left: 1.5vw; padding-left: 2.8vw; min-width: 0; }
 
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-section.reveal-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .menu-tools { position: sticky; top: calc(var(--nav-h) + 10px); z-index: 20; height: 0; display: flex; justify-content: flex-end; pointer-events: none; }
+    .menu-tools-inner { pointer-events: auto; display: flex; align-items: center; gap: 10px; transform: translateY(-2px); }
+    .tool-search { position: relative; display: flex; align-items: center; }
+    .tool-search svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--stone-dim); pointer-events: none; }
+    .tool-search input { width: clamp(170px, 14vw, 230px); height: 38px; padding: 0 30px 0 36px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(16,15,12,.92); color: var(--ivory); font-size: 14px; font-family: var(--sans); transition: border-color .3s ease, width .45s var(--ease-out); }
+    .tool-search input::placeholder { color: var(--stone-dim); }
+    .tool-search input:focus { outline: none; border-color: var(--brass); width: clamp(200px, 18vw, 280px); }
+    #menu-search-clear { position: absolute; right: 8px; width: 22px; height: 22px; border: 0; border-radius: 999px; background: transparent; color: var(--stone); cursor: pointer; }
+    .tool-filter { position: relative; }
+    .tool-filter > button { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hair); background: rgba(16,15,12,.92); color: var(--ivory); font-size: 14px; font-family: var(--sans); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .tool-filter > button[aria-expanded="true"], .tool-filter > button:hover { border-color: var(--line); }
+    .filter-menu { position: absolute; right: 0; top: 46px; min-width: 210px; padding: 6px; border-radius: 12px; border: 1px solid var(--line); background: #12110d; box-shadow: 0 24px 48px -16px rgba(0,0,0,.85); display: none; }
+    .filter-menu.open { display: block; animation: fadeUp .35s var(--ease-out) both; }
+    .filter-pill { display: flex; width: 100%; align-items: center; gap: 10px; padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: #e7e1d4; font-size: 14px; font-family: var(--sans); text-align: left; cursor: pointer; }
+    .filter-pill:hover { background: rgba(243,239,230,.05); }
+    .filter-pill.active-filter { color: var(--brass); background: var(--brass-soft); }
+    .filter-pill .dot { width: 7px; height: 7px; border-radius: 99px; flex: none; }
+    #nav-qr-btn { height: 38px; }
+    #results-counter { font-size: 13px; color: var(--stone-dim); white-space: nowrap; }
 
-    .dish-card {
-      position: relative;
-      background: linear-gradient(155deg, rgba(22, 24, 30, 0.86) 0%, rgba(13, 14, 18, 0.92) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.13);
-      transition: border-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-    }
-    .dish-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(125deg, rgba(240, 199, 94, 0.48), rgba(232, 139, 164, 0.2), transparent 55%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-    .dish-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.38);
-      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.08);
-    }
-    .dish-card:hover::before {
-      opacity: 1;
-    }
+    .menu-section { padding-bottom: 3.5rem; scroll-margin-top: calc(var(--nav-h) + 24px); }
+    .menu-section + .menu-section { padding-top: 2.5rem; border-top: 1px solid var(--hair); }
+    .sec-head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; margin-bottom: 2.6rem; }
+    .sec-mark { width: 34px; height: 34px; color: var(--brass); margin-top: -2px; }
+    .sec-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 1.76vw, 28px); line-height: 1.1; letter-spacing: 0.06em; color: var(--brass); text-transform: uppercase; }
+    .sec-note { grid-column: 2; margin: 6px 0 0; font-size: 13.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #d8b65c; }
+    .sec-note.plain { letter-spacing: 0.02em; text-transform: none; color: var(--stone); font-size: 14px; }
+    .sec-count { color: var(--stone-dim); letter-spacing: 0.08em; }
+    .dish-cols { columns: 2; column-gap: 6.6vw; column-rule: 1px solid var(--hair); }
+    .sub-label { column-span: all; margin: 0.25rem 0 1.4rem; font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); display: flex; align-items: center; gap: 14px; }
+    .sub-label::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
+    .dish { break-inside: avoid; padding: 0 0 26px; }
+    .dish-top { display: flex; align-items: baseline; gap: 10px; }
+    .dish-name { font-size: clamp(15px, 1.05vw, 16.5px); font-weight: 400; letter-spacing: -0.01em; color: #fbf8f1; line-height: 1.35; margin: 0; text-transform: capitalize; }
+    .dish-lead { flex: 1; min-width: 24px; border-bottom: 1.5px dotted rgba(243,239,230,.38); transform: translateY(-4px); }
+    .dish-price { font-size: clamp(15px, 1.05vw, 16.5px); letter-spacing: -0.01em; color: #fbf8f1; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+    .dish-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 6px; font-size: 13.5px; letter-spacing: -0.01em; color: #d4cdbf; }
+    .diet { display: inline-flex; align-items: center; gap: 7px; }
+    .diet i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+    .diet .v { background: var(--veg); } .diet .n { background: var(--nonveg); }
+    .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; background: rgba(228,192,97,.16); color: #e9cd7c; }
+    .tag.spicy { background: rgba(217,69,59,.16); color: #f0a198; }
+    .dish-desc { margin: 7px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--stone-dim); max-width: 52ch; }
+    .dish-add { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--brass); font-size: 13px; font-family: var(--sans); cursor: pointer; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+    .dish-add:hover { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+    .dish-add.in-order { border-color: rgba(63,174,98,.55); color: #7fd29b; }
+    .dish-add.in-order:hover { background: #3fae62; color: #08130c; }
 
-    @keyframes cardFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .card-animate {
-      animation: cardFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    #menu-empty-state h3 { font-family: var(--serif); }
 
-    .tilt-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
-    }
-    .tilt-card-inner {
-      transform: translateZ(20px);
-    }
+    /* Reveal: content is visible by default; JS adds .pre only when motion is allowed. */
+    .menu-section.pre .dish { opacity: 0; transform: translateY(14px); }
+    .menu-section.pre.reveal-visible .dish { opacity: 1; transform: none; filter: none; transition: opacity .6s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(min(var(--i, 0), 6) * 45ms); }
 
-    @keyframes foilSweep {
-      0% { transform: translateX(-140%) skewX(-22deg); }
-      100% { transform: translateX(260%) skewX(-22deg); }
-    }
-    .foil-shimmer::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(247, 223, 156, 0.25), transparent);
-      animation: foilSweep 3.2s ease-in-out infinite;
-      pointer-events: none;
-    }
+    /* ================= KEYFRAMES ================= */
+    @keyframes heroSettle { from { transform: scale(1.07); filter: brightness(.55) saturate(.8); } to { transform: scale(1); filter: none; } }
+    @keyframes riseIn { from { transform: translateY(105%); } to { transform: none; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes barIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes drawRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes cardFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Animated QR scanner laser line */
-    @keyframes scanLaser {
-      0%, 100% { top: 12%; }
-      50% { top: 86%; }
-    }
-    .qr-laser {
-      animation: scanLaser 2.4s ease-in-out infinite;
-    }
+    /* ================= LEGACY HELPERS (cart, modals) ================= */
+    .card-animate { animation: cardFadeUp 0.45s var(--ease-out) both; }
+    @keyframes scanLaser { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+    .qr-laser { animation: scanLaser 2.4s ease-in-out infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: #2a261d; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--brass-deep); }
+    html { scrollbar-color: #2a261d var(--ink); }
+    #floating-cart-btn { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .4s ease, transform .5s var(--ease-out); }
+    body.has-cart #floating-cart-btn { opacity: 1; transform: none; pointer-events: auto; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .nav-links .nav-link:not(.keep) { display: none; }
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(1.6deg) translateY(4px); }
-    }
-    .botanical-sway {
-      transform-origin: top right;
-      animation: gentleSway 7s ease-in-out infinite;
-    }
-    .sakura-sway {
-      transform-origin: bottom right;
-      animation: gentleSway 8.5s ease-in-out infinite reverse;
+    @media (max-width: 1023px) {
+      :root { --nav-h: 68px; }
+      .nav-inner { padding: 0 16px; }
+      .nav-links { display: none; }
+      .nav-burger { display: inline-flex; }
+      .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--nav-h) + 28px) 16px 28px; }
+      .hero-shade { background: linear-gradient(180deg, rgba(8,7,5,.55) 0%, rgba(8,7,5,.05) 28%, rgba(8,7,5,.55) 55%, rgba(8,7,5,.94) 100%); }
+      .hero-photo { object-position: 64% 40%; }
+      .hero-copy { position: static; }
+      .hero-title { font-size: clamp(52px, 15vw, 88px); }
+      .booking-bar { position: static; height: auto; margin-top: 24px; grid-template-columns: 1fr 1fr; }
+      .bk-field { height: 64px; padding: 0 14px; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); gap: 10px; }
+      .bk-field:nth-child(2) { border-right: 0; }
+      .bk-field.guests { grid-column: 1 / -1; border-right: 0; }
+      .bk-cta { grid-column: 1 / -1; padding: 14px; }
+      .btn-solid { width: 100%; }
+      .bk-hours { grid-column: 1 / -1; height: auto; border-left: 0; padding: 0 14px 14px; color: var(--stone); font-size: 14px; }
+      .menu-wrap { display: block; padding: 0 0 8rem; }
+      .rail { position: sticky; top: var(--nav-h); z-index: 25; max-height: none; overflow-x: auto; overflow-y: hidden; background: rgba(11,10,8,.96); border-bottom: 1px solid var(--hair); padding: 10px 16px; backdrop-filter: blur(10px); }
+      .rail-list { display: flex; gap: 6px; width: max-content; }
+      .rail-marker { display: none; }
+      .cat-pill, .cat-pill:first-child { width: auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hair); font-size: 14px; }
+      .cat-pill[aria-current="true"] { background: var(--brass-soft); border-color: var(--line); }
+      .menu-main { border-left: 0; padding: 0 16px; }
+      .menu-tools { position: static; height: auto; justify-content: stretch; margin: 16px 0 28px; }
+      .menu-tools-inner { flex-wrap: wrap; width: 100%; }
+      .tool-search { flex: 1 1 100%; }
+      .tool-search input, .tool-search input:focus { width: 100%; height: 44px; }
+      .tool-filter > button, #nav-qr-btn { height: 40px; }
+      .dish-cols { columns: 1; }
+      .menu-section { scroll-margin-top: calc(var(--nav-h) + 70px); }
+      .dish-add { height: 34px; padding: 0 14px; }
     }
 
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090a0c;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #23262f;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d4af37;
-    }
-
+    html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .botanical-sway, .sakura-sway, .qr-laser, .foil-shimmer::after, .card-animate, .intro-emblem, .intro-ring {
-        animation: none !important;
-      }
-      .reveal-section {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; transition-duration: 0.001ms !important; }
+      html { scroll-behavior: auto; }
     }
-  </style>
+  
+    /* Footer */
+    .site-footer { position: relative; z-index: 20; border-top: 1px solid #8a6f2e; background: var(--ink); padding: 72px 0 40px; }
+    .foot-inner { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(240,217,149,.12); }
+    .foot-desc { margin: 14px 0 0; font-size: 14px; color: #d8cfbd; }
+    .foot-copy { margin: 18px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.6; color: #b5ab97; }
+    .foot-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; font-size: 13px; color: #d8cfbd; }
+    .foot-note { margin: 16px 0 0; font-size: 13px; color: #9c927f; }
+    .foot-h { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+    .foot-h:not(:first-child) { margin-top: 28px; }
+    .foot-hours { margin: 0; display: grid; gap: 8px; font-size: 14px; }
+    .foot-hours div { display: flex; justify-content: space-between; gap: 16px; }
+    .foot-hours dt { color: #b5ab97; } .foot-hours dd { margin: 0; color: #f3ecdd; white-space: nowrap; }
+    .foot-text { margin: 0; font-size: 14px; line-height: 1.6; color: #b5ab97; }
+    .foot-actions { display: grid; gap: 10px; margin-top: 20px; max-width: 280px; }
+    .foot-actions .btn-solid, .foot-actions .btn-outline { width: 100%; justify-content: center; }
+    .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; font-size: 13px; color: #9c927f; }
+    .foot-base p { margin: 0; }
+    .foot-base a { color: #b5ab97; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(228,192,97,.4); }
+    .foot-base a:hover { color: var(--brass); }
+    @media (max-width: 1023px) { .foot-grid { grid-template-columns: 1fr; gap: 36px; } .site-footer { padding-bottom: 120px; } }
+
+    /* Menu row meta: info wraps, Add holds the line */
+    .dish-meta { flex-wrap: nowrap; align-items: flex-start; }
+    .meta-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 28px; flex: 1; min-width: 0; }
+    .dish-add { flex: none; }
+    .sec-note, .sec-title, .hero-sub { text-wrap: balance; }
+    /* Mobile dock: one quiet brass-outline action, held back until the booking bar has scrolled away */
+    #mobile-dock { background: rgba(11,10,8,.94); border-top: 1px solid rgba(228,192,97,.22); backdrop-filter: blur(14px); transform: translateY(110%); transition: transform .5s var(--ease-out); }
+    body.past-hero #mobile-dock { transform: none; }
+    #mobile-qr-btn { display: none !important; }
+    #mobile-cart-btn { border: 1px solid var(--brass); color: var(--brass); background: transparent; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+    #mobile-cart-btn:active { background: var(--brass); color: var(--ink); }
+    @media (max-width: 1023px) {
+      .desc-sep { display: none; }
+      .desc-city { display: block; }
+    }
+</style>
 </head>
 
-<body class="slate-marble-bg text-[#EDEAE4] selection:bg-gold-500/30 selection:text-gold-300">
-
-  <!-- Inline SVG Noise Filter -->
-  <svg class="noise-overlay" aria-hidden="true">
-    <filter id="obsidianNoise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
-    </filter>
-    <rect width="100%" height="100%" filter="url(#obsidianNoise)" />
+<body>
+  <script>if (/[?&]still\b/.test(location.search)) document.documentElement.classList.add('still');</script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lotus" viewBox="0 0 48 48"><g fill="currentColor"><path fill-rule="evenodd" transform="translate(24 27.5)" d="M0 0C-8.60 -7.50 -4.73 -20.00 0 -25C4.73 -20.00 8.60 -7.50 0 0ZM0 -5.50C-1.38 -10.00 -0.83 -15.50 0 -18.50C0.83 -15.50 1.38 -10.00 0 -5.50Z"/><path fill-rule="evenodd" transform="translate(24 28.5) rotate(-80)" d="M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z"/><path fill-rule="evenodd" transform="translate(24 28.5) rotate(80)" d="M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z"/><path transform="translate(24 27) rotate(180)" d="M0 0C-8.40 -5.55 -4.62 -14.80 0 -18.5C4.62 -14.80 8.40 -5.55 0 0Z"/><ellipse transform="translate(14.4 13.2) rotate(-22)" rx="2.9" ry="4.4"/><ellipse transform="translate(16.6 38.6) rotate(-35)" rx="3.3" ry="2.5"/><ellipse transform="translate(33.6 13.2) rotate(22)" rx="2.9" ry="4.4"/><ellipse transform="translate(31.4 38.6) rotate(35)" rx="3.3" ry="2.5"/></g></symbol>
   </svg>
 
   <!-- =====================================================================
-       1. SNAPPY INTRO REVEAL OVERLAY
+       NAV
        ===================================================================== -->
-  <div id="intro-reveal" aria-hidden="true">
-    <div class="intro-emblem flex flex-col items-center gap-4 text-center px-6">
-      <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
-        <circle cx="50" cy="50" r="44" stroke="url(#introGold)" stroke-width="2" class="intro-ring" />
-        <path d="M55 24L35 55H50L44 77L66 44H51L55 24Z" stroke="url(#introGold)" stroke-width="2.4" stroke-linejoin="round" fill="rgba(212,175,55,0.12)" />
-        <defs>
-          <linearGradient id="introGold" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#F7DF9C" />
-            <stop offset="0.5" stop-color="#D4AF37" />
-            <stop offset="1" stop-color="#B08D27" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div>
-        <p class="font-display tracking-[0.38em] text-sm sm:text-base text-gold-400 uppercase">The Lay Lawn</p>
-        <p class="font-serif italic text-xs sm:text-sm text-sakura-300/80 mt-1">Botanical Kitchen &amp; Garden Lounge</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       2. STICKY GLASSMORPHISM NAVIGATION BAR
-       ===================================================================== -->
-  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
-        <div class="w-10 h-10 rounded-full border border-gold-500/45 bg-obsidian-900/90 flex items-center justify-center shadow-gold-sm group-hover:border-gold-400 transition-colors">
-          <svg class="w-5 h-5 text-gold-400" viewBox="0 0 36 36" fill="none">
-            <path d="M21 5L11 20H18L15 31L26 15H19L21 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="rgba(212,175,55,0.18)" />
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display text-sm sm:text-base tracking-[0.22em] text-gold-400 font-semibold uppercase">The Lay Lawn</span>
-          <span class="hidden sm:block text-[10px] tracking-[0.26em] uppercase text-stone-400">Kitchen &amp; Garden Lounge</span>
-        </div>
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 border-b border-transparent">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="The Lay Lawn, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#lotus" /></svg>
+        <span class="brand-word">THE LAY LAWN</span>
       </a>
 
-      <!-- Desktop Links -->
-      <nav class="hidden xl:flex items-center gap-7 text-xs font-medium tracking-[0.18em] uppercase text-stone-300">
-        <a href="#home" class="hover:text-gold-400 transition-colors py-2">Home</a>
-        <a href="#signatures" class="hover:text-gold-400 transition-colors py-2">Signatures</a>
-        <a href="#experience" class="hover:text-gold-400 transition-colors py-2">Experience</a>
-        <a href="#menu" class="hover:text-gold-400 transition-colors py-2">Full Menu</a>
-        <a href="#footer-contact" class="hover:text-gold-400 transition-colors py-2">Visit Us</a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#footer-contact">Visit</a>
+        <button id="nav-cart-btn" type="button" class="nav-link">Order online<span id="nav-cart-count" class="count" data-zero="true">0</span></button>
+        <button id="nav-track-btn" type="button" class="nav-link">Track order</button>
+        <button type="button" data-open-booking class="btn-outline">Reserve</button>
       </nav>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- QR Dine-In Status / Scan Button -->
-        <button
-          id="nav-qr-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full border text-xs font-semibold transition-all"
-        >
-          <!-- Dynamically populated by updateQrStatusUI() -->
-        </button>
-
-        <!-- Track Order Button -->
-        <button
-          id="nav-track-btn"
-          type="button"
-          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-obsidian-800/80 hover:border-gold-400/60 text-xs font-medium text-stone-200 transition-all"
-        >
-          <svg class="w-3.5 h-3.5 text-sakura-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>Track Order</span>
-        </button>
-
-        <!-- Order Cart Button (Desktop / Tablet) -->
-        <button
-          id="nav-cart-btn"
-          type="button"
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold-500/35 bg-obsidian-800/80 hover:border-gold-400/75 hover:bg-obsidian-700/80 text-xs font-medium text-stone-200 transition-all"
-        >
-          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-          </svg>
-          <span>Order</span>
-          <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold-500 text-obsidian-950 font-bold text-[11px]">0</span>
-        </button>
-
-        <!-- Reserve a Table CTA -->
-        <button
-          type="button"
-          data-open-booking
-          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-semibold text-xs tracking-wider uppercase shadow-gold-sm hover:brightness-110 active:scale-95 transition-all"
-        >
-          <span>Reserve Table</span>
-        </button>
-
-        <!-- Mobile Menu Toggle -->
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          aria-label="Toggle navigation menu"
-          class="xl:hidden p-2.5 rounded-full border border-white/10 bg-obsidian-800/80 text-stone-200 hover:border-gold-500/50 transition-colors"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
+      <button id="mobile-menu-toggle" type="button" class="nav-burger" aria-label="Open menu" aria-controls="mobile-nav-panel">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
 
-    <!-- Mobile Navigation Panel -->
-    <div id="mobile-nav-panel" class="hidden xl:hidden border-t border-gold-500/15 bg-obsidian-900/95 backdrop-blur-xl px-5 py-4 space-y-2">
-      <a href="#home" class="mobile-nav-link block py-2 text-sm tracking-widest uppercase text-stone-200 hover:text-gold-400">Home</a>
-      <a href="#signatures" class="mobile-nav-link block py-2 text-sm tracking-widest uppercase text-stone-200 hover:text-gold-400">Signature Highlights</a>
-      <a href="#experience" class="mobile-nav-link block py-2 text-sm tracking-widest uppercase text-stone-200 hover:text-gold-400">Experience</a>
-      <a href="#menu" class="mobile-nav-link block py-2 text-sm tracking-widest uppercase text-stone-200 hover:text-gold-400">Full Menu</a>
-      <a href="#footer-contact" class="mobile-nav-link block py-2 text-sm tracking-widest uppercase text-stone-200 hover:text-gold-400">Visit Us</a>
-      <div class="pt-3 border-t border-white/10 flex flex-wrap gap-2">
-        <button id="mobile-nav-track-btn" type="button" class="flex-1 py-2.5 px-3 rounded-full border border-white/15 bg-obsidian-800 text-xs font-semibold uppercase tracking-wider text-stone-200">
-          Track Order
-        </button>
-        <button type="button" data-open-booking class="mobile-nav-link flex-1 py-2.5 px-3 rounded-full bg-gold-500 text-obsidian-950 text-xs font-bold uppercase tracking-wider">
-          Reserve Table
-        </button>
+    <div id="mobile-nav-panel" class="hidden lg:hidden border-t border-gold-500/20 bg-obsidian-950/95 backdrop-blur-xl px-4 py-4 space-y-1">
+      <a href="#menu" class="mobile-nav-link block py-3 text-base text-stone-100 border-b border-white/5">Menu</a>
+      <a href="#footer-contact" class="mobile-nav-link block py-3 text-base text-stone-100 border-b border-white/5">Visit</a>
+      <div class="flex gap-2 pt-3">
+        <button id="mobile-nav-track-btn" type="button" class="flex-1 h-11 rounded-full border border-white/15 text-sm text-stone-100">Track order</button>
+        <button type="button" data-open-booking class="mobile-nav-link flex-1 h-11 rounded-full bg-gold-400 text-obsidian-950 text-sm font-semibold">Reserve</button>
       </div>
     </div>
   </header>
 
   <!-- =====================================================================
-       3. HERO SECTION WITH SAKURA PETAL CANVAS & QR DINE-IN BANNER
+       HERO + BOOKING BAR
        ===================================================================== -->
-  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-20">
-    <canvas id="sakura-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="/assets/plates/hero-photo.png" alt="The lawn at night: string lights and brass lanterns over wooden tables among palms" fetchpriority="high" />
+    <div class="hero-shade"></div>
 
-    <!-- Subtle Watermark Monogram Emblem -->
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-      <svg class="w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] text-white/[0.03] select-none" viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="11" />
-        <path d="M114 40L64 114H98L84 162L138 86H104L114 40Z" fill="currentColor" />
-      </svg>
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title"><span class="line"><span>The</span></span><span class="line"><span>Lay Lawn</span></span></h1>
+      <p class="hero-desc">Multi-Cuisine Kitchen &amp; Garden Lounge<span class="desc-sep"> · </span><span class="desc-city">Kolkata</span></p>
+      <p class="hero-sub">Clay oven, Tangra wok and a continental kitchen under one sky. No added MSG.</p>
     </div>
 
-    <!-- Top-Right Botanical Tropical Foliage SVG -->
-    <div class="absolute -top-6 -right-8 sm:-right-4 w-56 sm:w-80 pointer-events-none z-10 opacity-75 botanical-sway" aria-hidden="true">
-      <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g opacity="0.9">
-          <path d="M310 -10C260 20 218 56 178 120C214 96 254 78 312 68C284 44 294 14 310 -10Z" fill="url(#leafGrad1)" />
-          <path d="M278 -18C220 4 172 34 128 84C166 68 208 58 262 52C242 28 260 4 278 -18Z" fill="url(#leafGrad2)" />
-          <path d="M325 32C280 54 244 92 214 150C252 130 288 118 330 112L325 32Z" fill="url(#leafGrad1)" opacity="0.85" />
-          <path d="M210 -8C172 18 140 46 112 90" stroke="#45A96F" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
-          <path d="M292 6C246 38 208 72 178 120" stroke="#68C88E" stroke-opacity="0.38" stroke-width="1.4" stroke-linecap="round" />
-        </g>
-        <defs>
-          <linearGradient id="leafGrad1" x1="170" y1="120" x2="315" y2="-5" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#194E30" />
-            <stop offset="0.55" stop-color="#2D8A56" />
-            <stop offset="1" stop-color="#58B37C" />
-          </linearGradient>
-          <linearGradient id="leafGrad2" x1="128" y1="84" x2="275" y2="-15" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#133D25" />
-            <stop offset="0.6" stop-color="#247347" />
-            <stop offset="1" stop-color="#48A36D" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+    <form id="hero-booking" class="booking-bar" aria-label="Find a table">
+      <label class="bk-field">
+        <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h2M12 13h2M8 16.5h2"/></svg>
+        <span class="bk-text"><span class="bk-label">Date</span><span class="bk-value" data-bk-out="date">Tonight</span></span>
+        <svg class="bk-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <select id="hb-date" aria-label="Date"></select>
+      </label>
+      <label class="bk-field">
+        <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span class="bk-text"><span class="bk-label">Time</span><span class="bk-value" data-bk-out="time">8:30 PM</span></span>
+        <svg class="bk-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <select id="hb-time" aria-label="Time"></select>
+      </label>
+      <label class="bk-field guests">
+        <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><path d="M15.5 5.6a3.2 3.2 0 010 5.8M17.5 14.2c1.6.7 2.7 2.4 3 4.8"/></svg>
+        <span class="bk-text"><span class="bk-label">Guests</span><span class="bk-value" data-bk-out="guests">2</span></span>
+        <svg class="bk-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <select id="hb-guests" aria-label="Guests"></select>
+      </label>
+      <div class="bk-cta"><button type="submit" class="btn-solid">Find a table</button></div>
+      <p class="bk-hours" id="hb-hours">Open today 12 PM – 11:30 PM</p>
+    </form>
 
-    <!-- Bottom-Right Sakura Cherry Blossom Tree Silhouette SVG -->
-    <div class="absolute bottom-0 right-0 w-72 sm:w-[440px] lg:w-[540px] pointer-events-none z-10 opacity-85 sakura-sway" aria-hidden="true">
-      <svg viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M405 360C398 308 388 265 362 220C336 175 294 148 232 138" stroke="#3A282D" stroke-width="6" stroke-linecap="round" />
-        <path d="M366 226C394 185 432 155 478 134" stroke="#3A282D" stroke-width="4.5" stroke-linecap="round" />
-        <path d="M312 168C298 130 278 98 250 74" stroke="#473137" stroke-width="3.2" stroke-linecap="round" />
-        <path d="M342 195C308 188 268 192 224 214" stroke="#473137" stroke-width="2.8" stroke-linecap="round" />
-        <path d="M402 260C435 232 468 214 500 206" stroke="#473137" stroke-width="2.6" stroke-linecap="round" />
-        <g opacity="0.92">
-          <circle cx="235" cy="138" r="24" fill="url(#sakuraBloom)" />
-          <circle cx="268" cy="112" r="28" fill="url(#sakuraBloom)" />
-          <circle cx="250" cy="76" r="22" fill="url(#sakuraBloomLight)" />
-          <circle cx="305" cy="95" r="26" fill="url(#sakuraBloom)" />
-          <circle cx="338" cy="128" r="34" fill="url(#sakuraBloom)" />
-          <circle cx="378" cy="118" r="30" fill="url(#sakuraBloomLight)" />
-          <circle cx="424" cy="122" r="32" fill="url(#sakuraBloom)" />
-          <circle cx="468" cy="138" r="28" fill="url(#sakuraBloomLight)" />
-          <circle cx="305" cy="166" r="30" fill="url(#sakuraBloomLight)" />
-          <circle cx="264" cy="186" r="26" fill="url(#sakuraBloom)" />
-          <circle cx="222" cy="212" r="22" fill="url(#sakuraBloomLight)" />
-          <circle cx="354" cy="186" r="34" fill="url(#sakuraBloom)" />
-          <circle cx="408" cy="176" r="36" fill="url(#sakuraBloomLight)" />
-          <circle cx="458" cy="195" r="32" fill="url(#sakuraBloom)" />
-          <circle cx="395" cy="232" r="26" fill="url(#sakuraBloom)" />
-          <circle cx="448" cy="245" r="28" fill="url(#sakuraBloomLight)" />
-          <circle cx="290" cy="222" r="18" fill="url(#sakuraBloom)" opacity="0.75" />
-          <circle cx="195" cy="172" r="16" fill="url(#sakuraBloomLight)" opacity="0.7" />
-        </g>
-        <g fill="#FADCE5" opacity="0.8">
-          <circle cx="228" cy="125" r="3" />
-          <circle cx="265" cy="96" r="3.5" />
-          <circle cx="322" cy="112" r="3" />
-          <circle cx="372" cy="105" r="4" />
-          <circle cx="420" cy="108" r="3.5" />
-          <circle cx="350" cy="168" r="4" />
-          <circle cx="412" cy="165" r="3.5" />
-          <circle cx="462" cy="180" r="3" />
-          <circle cx="272" cy="178" r="3" />
-          <circle cx="215" cy="202" r="2.8" />
-        </g>
-        <defs>
-          <radialGradient id="sakuraBloom" cx="0.4" cy="0.35" r="0.7">
-            <stop stop-color="#F7BFD0" stop-opacity="0.92" />
-            <stop offset="0.6" stop-color="#E88BA4" stop-opacity="0.78" />
-            <stop offset="1" stop-color="#B84B6B" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="sakuraBloomLight" cx="0.4" cy="0.35" r="0.7">
-            <stop stop-color="#FFE3EC" stop-opacity="0.9" />
-            <stop offset="0.58" stop-color="#F5B0C4" stop-opacity="0.72" />
-            <stop offset="1" stop-color="#D46684" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-    </div>
-
-    <!-- Hero Foreground Content -->
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold-500/30 bg-obsidian-900/75 backdrop-blur-md mb-7">
-        <span class="w-2 h-2 rounded-full bg-sakura-400 animate-pulse"></span>
-        <span class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-gold-300 font-medium">Fine Dining &amp; Botanical Sanctuary</span>
-      </div>
-
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-[0.14em] leading-[1.08] text-gold-foil drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)]">
-        THE LAY LAWN
-      </h1>
-
-      <div class="flex items-center justify-center gap-3 my-6 max-w-md mx-auto">
-        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500/80"></span>
-        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E]"></span>
-        <span class="font-serif italic text-sakura-300 text-sm sm:text-base px-1">Est. Botanical Fine Kitchen</span>
-        <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_10px_#F0C75E]"></span>
-        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-500/80"></span>
-      </div>
-
-      <p class="font-serif text-lg sm:text-2xl md:text-[1.65rem] text-stone-200/90 max-w-3xl mx-auto leading-relaxed font-normal">
-        Where Culinary Heritage Meets Botanical Elegance — Multi-Cuisine Kitchen &amp; Garden Lounge
-      </p>
-
-      <!-- Live Dine-In QR Gate Status Pill in Hero -->
-      <div id="hero-qr-status-banner" class="mt-6 max-w-2xl mx-auto"></div>
-
-      <!-- Hero CTA Buttons -->
-      <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
-        <a
-          href="#menu"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition-all"
-        >
-          <span>Explore Menu &amp; Order COD</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </a>
-
-        <button
-          id="hero-qr-action-btn"
-          type="button"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all"
-        >
-          <!-- Filled dynamically by updateQrStatusUI() -->
-        </button>
-
-        <button
-          type="button"
-          data-open-booking
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-gold-400/45 bg-obsidian-900/70 backdrop-blur-md text-gold-300 font-semibold text-xs sm:text-sm tracking-[0.14em] uppercase hover:bg-gold-500/15 hover:border-gold-400 active:scale-[0.98] transition-all"
-        >
-          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          <span>Reserve a Table</span>
-        </button>
-      </div>
-
-      <!-- Quick Service Highlights -->
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-emeraldChef/20 border border-emeraldChef/40 flex items-center justify-center text-emerald-400">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-          </span>
-          <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">Zero MSG Kitchen</span>
-        </div>
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
-          </span>
-          <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">QR Dine-In Table Ordering</span>
-        </div>
-        <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900/75 border border-white/[0.08] backdrop-blur-md">
-          <span class="w-7 h-7 rounded-full bg-sakura-400/15 border border-sakura-400/40 flex items-center justify-center text-sakura-300">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-          </span>
-          <span class="text-xs sm:text-[13px] font-medium text-stone-200 tracking-wide">Cash on Delivery Available</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Scroll Cue -->
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-2 opacity-60">
-      <span class="text-[10px] tracking-[0.28em] uppercase text-stone-400">Scroll to Dine</span>
-      <div class="w-5 h-8 rounded-full border border-gold-500/40 flex justify-center pt-1.5">
-        <span class="w-1 h-2 rounded-full bg-gold-400 animate-bounce"></span>
-      </div>
-    </div>
+    <div class="hero-rule" aria-hidden="true"></div>
   </section>
 
   <!-- =====================================================================
-       4. CHEF'S SIGNATURE SPOTLIGHT (3D TILT CARDS)
+       MENU
        ===================================================================== -->
-  <section id="signatures" class="relative z-20 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="reveal-section mb-12">
-      <p class="text-xs tracking-[0.3em] uppercase text-sakura-300 mb-2 font-medium">Curated House Icons</p>
-      <div class="flex items-center gap-4 sm:gap-6">
-        <h2 class="font-display text-2xl sm:text-4xl tracking-[0.12em] text-stone-100 uppercase whitespace-nowrap">
-          Chef's Signature Spotlight
-        </h2>
-        <div class="gold-divider-dot shrink-0"></div>
-        <div class="gold-divider-line"></div>
-      </div>
-      <p class="text-stone-400 text-sm sm:text-base mt-3 max-w-2xl">
-        Six celebrated creations from our clay oven, Bengali heritage kitchen, and continental pantry — crafted without a trace of MSG.
-      </p>
-    </div>
+  <section id="menu" class="menu-wrap" aria-label="Menu">
+    <nav class="rail" aria-label="Menu categories">
+      <div id="category-pills-container" class="rail-list"></div>
+    </nav>
 
-    <div id="spotlight-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- =====================================================================
-       5. EXPERIENCE / CULINARY PILLARS STRIP
-       ===================================================================== -->
-  <section id="experience" class="relative z-20 py-14 sm:py-16 border-y border-gold-500/15 bg-obsidian-900/60 backdrop-blur-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="reveal-section flex items-start gap-4 p-5 rounded-2xl bg-obsidian-800/60 border border-white/[0.06]">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-700/10 border border-gold-500/35 flex items-center justify-center shrink-0 text-gold-400">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
+    <div class="menu-main">
+      <div class="menu-tools">
+        <div class="menu-tools-inner">
+          <div class="tool-search">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+            <input id="menu-search-input" type="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off" />
+            <button id="menu-search-clear" type="button" class="hidden" aria-label="Clear search">✕</button>
           </div>
-          <div>
-            <h3 class="font-display text-base tracking-[0.12em] text-gold-400 uppercase">Royal Clay Oven &amp; Darbar</h3>
-            <p class="text-xs sm:text-sm text-stone-400 mt-1.5 leading-relaxed">
-              Slow-cooked Kolkata Dum Biriyanis, charcoal-kissed Sher-e-Kebabs, and soulful Mughal &amp; Bengali heirloom gravies.
-            </p>
+          <div class="tool-filter">
+            <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-menu">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              <span id="filter-label">All dishes</span>
+            </button>
+            <div id="filter-menu" class="filter-menu" role="menu">
+              <button type="button" role="menuitem" data-filter="all" class="filter-pill active-filter">All dishes</button>
+              <button type="button" role="menuitem" data-filter="special" class="filter-pill"><span class="dot" style="background:#e4c061"></span>Chef's special</button>
+              <button type="button" role="menuitem" data-filter="spicy" class="filter-pill"><span class="dot" style="background:#d9453b"></span>Spicy</button>
+              <button type="button" role="menuitem" data-filter="veg" class="filter-pill"><span class="dot" style="background:#3fae62"></span>Veg</button>
+              <button type="button" role="menuitem" data-filter="nonveg" class="filter-pill"><span class="dot" style="background:#d9453b"></span>Non-veg</button>
+            </div>
           </div>
-        </div>
-
-        <div class="reveal-section flex items-start gap-4 p-5 rounded-2xl bg-obsidian-800/60 border border-white/[0.06]">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sakura-400/20 to-sakura-500/10 border border-sakura-400/35 flex items-center justify-center shrink-0 text-sakura-300">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-display text-base tracking-[0.12em] text-gold-400 uppercase">QR Table Ordering</h3>
-            <p class="text-xs sm:text-sm text-stone-400 mt-1.5 leading-relaxed">
-              Dine-in order booking stays locked online and unlocks exclusively when you scan The Lay Lawn QR code inside the restaurant and enter your table number.
-            </p>
-          </div>
-        </div>
-
-        <div class="reveal-section flex items-start gap-4 p-5 rounded-2xl bg-obsidian-800/60 border border-white/[0.06]">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldChef/25 to-emeraldChef/5 border border-emeraldChef/40 flex items-center justify-center shrink-0 text-emerald-400">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-display text-base tracking-[0.12em] text-gold-400 uppercase">Cash on Delivery</h3>
-            <p class="text-xs sm:text-sm text-stone-400 mt-1.5 leading-relaxed">
-              Order fresh from our kitchen straight to your doorstep anywhere nearby and pay seamlessly in cash upon arrival, with live order status tracking.
-            </p>
-          </div>
+          <button id="nav-qr-btn" type="button"></button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- =====================================================================
-       6. COMPLETE INTERACTIVE MENU EXPLORER
-       ===================================================================== -->
-  <section id="menu" class="relative z-20 pt-20 pb-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="reveal-section text-center max-w-3xl mx-auto mb-10">
-        <p class="text-xs tracking-[0.3em] uppercase text-sakura-300 font-medium mb-2">The Complete Culinary Compendium</p>
-        <h2 class="font-display text-3xl sm:text-5xl tracking-[0.14em] text-gold-foil uppercase">Our Authentic Menu</h2>
-        <p class="text-stone-400 text-sm sm:text-base mt-3">
-          Explore all 16 curated sections — add dishes to your Order Cart for <span class="text-gold-300">Cash on Delivery</span>, or scan your table QR code to book your <span class="text-sakura-300">Dine-In Restaurant Order</span>.
-        </p>
+      <div id="menu-sections-container"></div>
 
-        <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-5 py-2.5 rounded-full bg-obsidian-800/80 border border-gold-500/20 text-xs">
-          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold tracking-wider uppercase">
-            <span class="w-5 h-5 rounded-full bg-emeraldChef text-white inline-flex items-center justify-center">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a4 4 0 00-3.874 3.005A3.5 3.5 0 005 9.5c0 1.456.889 2.705 2.154 3.232L7 19a1 1 0 001 1h8a1 1 0 001-1l-.154-6.268A3.501 3.501 0 0019 9.5a3.5 3.5 0 00-3.126-3.495A4 4 0 0012 3z"/></svg>
-            </span>
-            Chef's Special
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-chiliRed font-semibold tracking-wider uppercase">
-            <span class="w-5 h-5 rounded-full bg-chiliRed text-white inline-flex items-center justify-center">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c-.7 0-1.4.2-2 .6-.4.3-.7.7-.9 1.2-1.8.8-3.6 2.5-5.1 4.9-1.8 2.9-2.8 6.2-2.5 8.8.1.9.9 1.5 1.8 1.5 2.6 0 6.1-1.3 8.9-4.1 2.7-2.7 4-6.1 3.8-8.8-.1-1-.6-1.9-1.3-2.5-.7-.9-1.6-1.6-2.7-1.6z"/></svg>
-            </span>
-            Spicy
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-stone-300">
-            <span class="w-3.5 h-3.5 rounded-sm border border-emerald-500 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span></span>
-            Veg
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-stone-300">
-            <span class="w-3.5 h-3.5 rounded-sm border border-red-500 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span></span>
-            Non-Veg
-          </span>
-        </div>
+      <div id="menu-empty-state" class="hidden py-20 max-w-md">
+        <h2 class="text-2xl text-gold-400 tracking-wide">No dishes match</h2>
+        <p class="text-sm text-stone-400 mt-2">Try a different word, or clear the filter to see the whole menu.</p>
+        <button id="reset-filters-btn" type="button" class="btn-outline mt-6" style="font-size:15px">Show all dishes</button>
       </div>
-    </div>
-
-    <!-- Sticky Interactive Controls Bar -->
-    <div id="menu-controls-sticky" class="sticky top-16 sm:top-20 z-30 bg-obsidian-900/92 backdrop-blur-xl border-y border-gold-500/20 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5">
-        <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 justify-between">
-          <div class="relative flex-1 max-w-xl">
-            <svg class="w-4.5 h-4.5 text-gold-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              id="menu-search-input"
-              type="text"
-              autocomplete="off"
-              placeholder="Search for 'spicy chilli guava'"
-              class="w-full pl-11 pr-10 py-3 rounded-full bg-obsidian-800/95 border border-white/12 text-sm text-stone-100 placeholder-stone-400 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition-all"
-            />
-            <button
-              id="menu-search-clear"
-              type="button"
-              aria-label="Clear search"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-stone-400 hover:text-white hover:bg-white/10 transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filter menu items">
-            <button type="button" data-filter="all" class="filter-pill active-filter shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              All Dishes
-            </button>
-            <button type="button" data-filter="special" class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              <span class="w-2 h-2 rounded-full bg-emeraldChef"></span>
-              Chef's Special
-            </button>
-            <button type="button" data-filter="spicy" class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              <span class="w-2 h-2 rounded-full bg-chiliRed"></span>
-              Spicy
-            </button>
-            <button type="button" data-filter="veg" class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              Veg
-            </button>
-            <button type="button" data-filter="nonveg" class="filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all">
-              <span class="w-2 h-2 rounded-full bg-red-400"></span>
-              Non-Veg
-            </button>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1"></div>
-          <span id="results-counter" class="hidden md:inline-block shrink-0 text-[11px] text-stone-400 font-medium pl-3 border-l border-white/10">
-            Showing all dishes
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Rendered Menu Sections Container -->
-    <div id="menu-sections-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-16"></div>
-
-    <!-- Empty Search State -->
-    <div id="menu-empty-state" class="hidden max-w-lg mx-auto px-4 py-20 text-center">
-      <div class="w-16 h-16 rounded-full bg-obsidian-800 border border-gold-500/30 flex items-center justify-center mx-auto mb-5 text-gold-400">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </div>
-      <h3 class="font-display text-xl text-gold-400 tracking-wider uppercase">No Dishes Found</h3>
-      <p class="text-stone-400 text-sm mt-2">
-        Try searching for another flavor like <span class="text-gold-300">Biriyani</span>, <span class="text-gold-300">Fondue</span>, <span class="text-gold-300">Paneer</span>, or <span class="text-gold-300">Kebab</span>.
-      </p>
-      <button id="reset-filters-btn" type="button" class="mt-6 px-6 py-2.5 rounded-full bg-gold-500 text-obsidian-950 font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition">
-        Reset All Filters
-      </button>
+      <p class="mt-2"><span id="results-counter"></span></p>
     </div>
   </section>
 
   <!-- =====================================================================
        7. FOOTER WITH EXACT MENU LEGEND & STAFF PORTAL LINK
        ===================================================================== -->
-  <footer id="footer-contact" class="relative z-20 border-t border-gold-500/20 bg-obsidian-950 pt-16 pb-28 sm:pb-16 overflow-hidden">
-    <div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-sakura-400/10 blur-[100px] pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/[0.08]">
-        <div class="lg:col-span-2 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full border border-gold-500/50 bg-obsidian-900 flex items-center justify-center">
-              <svg class="w-5 h-5 text-gold-400" viewBox="0 0 36 36" fill="none">
-                <path d="M21 5L11 20H18L15 31L26 15H19L21 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="rgba(212,175,55,0.18)" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-display text-lg tracking-[0.22em] text-gold-400 uppercase">The Lay Lawn</h3>
-              <p class="text-[11px] tracking-[0.2em] uppercase text-stone-400">Multi-Cuisine Kitchen &amp; Garden Lounge</p>
-            </div>
+  <footer id="footer-contact" class="site-footer">
+    <div class="foot-inner">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#home" class="brand" aria-label="The Lay Lawn, back to top">
+            <svg class="brand-mark" aria-hidden="true"><use href="#lotus" /></svg>
+            <span class="brand-word">THE LAY LAWN</span>
+          </a>
+          <p class="foot-desc">Multi-Cuisine Kitchen &amp; Garden Lounge · Kolkata</p>
+          <p class="foot-copy">One menu from the clay oven, the Tangra wok and a continental kitchen, served on the lawn under string lights. No added MSG.</p>
+          <div class="foot-legend">
+            <span class="diet"><i class="v"></i>Veg</span>
+            <span class="diet"><i class="n"></i>Non-veg</span>
+            <span class="tag">Chef's special</span>
+            <span class="tag spicy">Spicy</span>
           </div>
-
-          <p class="text-sm text-stone-400 max-w-md leading-relaxed">
-            A serene obsidian and sakura-lit fine dining sanctuary where Kolkata's culinary legacy meets global flavours — served fresh from our clay oven, fiery wok, and continental kitchen.
-          </p>
-
-          <div class="pt-2 space-y-2">
-            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold tracking-wider uppercase">
-              <span class="inline-flex items-center gap-1.5 text-emerald-400">
-                <span class="w-5 h-5 rounded-full bg-emeraldChef text-white inline-flex items-center justify-center">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a4 4 0 00-3.874 3.005A3.5 3.5 0 005 9.5c0 1.456.889 2.705 2.154 3.232L7 19a1 1 0 001 1h8a1 1 0 001-1l-.154-6.268A3.501 3.501 0 0019 9.5a3.5 3.5 0 00-3.126-3.495A4 4 0 0012 3z"/></svg>
-                </span>
-                CHEF'S SPECIAL
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-chiliRed">
-                <span class="w-5 h-5 rounded-full bg-chiliRed text-white inline-flex items-center justify-center">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c-.7 0-1.4.2-2 .6-.4.3-.7.7-.9 1.2-1.8.8-3.6 2.5-5.1 4.9-1.8 2.9-2.8 6.2-2.5 8.8.1.9.9 1.5 1.8 1.5 2.6 0 6.1-1.3 8.9-4.1 2.7-2.7 4-6.1 3.8-8.8-.1-1-.6-1.9-1.3-2.5-.7-.9-1.6-1.6-2.7-1.6z"/></svg>
-                </span>
-                SPICY
-              </span>
-            </div>
-            <p class="text-xs text-stone-200 font-medium">Government Taxes As Applicable*</p>
-            <p class="text-xs text-gold-300 font-medium">We don't add MSG to our food*</p>
-          </div>
+          <p class="foot-note">Government taxes as applicable. We don't add MSG to our food.</p>
         </div>
 
-        <div class="space-y-3">
-          <h4 class="font-display text-sm tracking-[0.2em] text-gold-400 uppercase">Dining Hours</h4>
-          <ul class="text-sm text-stone-400 space-y-2">
-            <li class="flex justify-between gap-2"><span>Mon – Thu</span><span class="text-stone-200">12:00 PM – 11:30 PM</span></li>
-            <li class="flex justify-between gap-2"><span>Fri – Sun</span><span class="text-stone-200">12:00 PM – 12:30 AM</span></li>
-          </ul>
-          <div class="pt-3">
-            <h4 class="font-display text-sm tracking-[0.2em] text-gold-400 uppercase mb-1.5">Location</h4>
-            <p class="text-sm text-stone-400 leading-relaxed">
-              The Lay Lawn Botanical Courtyard,<br />
-              Kolkata, West Bengal
-            </p>
-          </div>
+        <div class="foot-col">
+          <h2 class="foot-h">Hours</h2>
+          <dl class="foot-hours">
+            <div><dt>Mon – Thu</dt><dd>12:00 PM – 11:30 PM</dd></div>
+            <div><dt>Fri – Sun</dt><dd>12:00 PM – 12:30 AM</dd></div>
+          </dl>
+          <h2 class="foot-h">Location</h2>
+          <p class="foot-text">The Lay Lawn Botanical Courtyard,<br />Kolkata, West Bengal</p>
         </div>
 
-        <div class="space-y-4">
-          <h4 class="font-display text-sm tracking-[0.2em] text-gold-400 uppercase">Orders &amp; Dining</h4>
-          <p class="text-sm text-stone-400 leading-relaxed">
-            Order online with Cash on Delivery, track your live order, reserve a table, or scan a QR code inside the restaurant to order to your table.
-          </p>
-          <div class="flex flex-col gap-2.5">
-            <button
-              type="button"
-              data-open-booking
-              class="w-full py-3 px-6 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-semibold text-xs tracking-[0.16em] uppercase shadow-gold-sm hover:brightness-110 transition-all"
-            >
-              Reserve a Table
-            </button>
-            <button
-              id="footer-track-btn"
-              type="button"
-              class="w-full py-2.5 px-6 rounded-full border border-gold-500/40 bg-obsidian-900 text-gold-300 font-semibold text-xs tracking-[0.14em] uppercase hover:bg-gold-500/10 transition"
-            >
-              Track Live Order
-            </button>
+        <div class="foot-col">
+          <h2 class="foot-h">Orders &amp; dining</h2>
+          <p class="foot-text">Order online with Cash on Delivery, track a live order, reserve a table, or scan the QR code at your table to order from it.</p>
+          <div class="foot-actions">
+            <button type="button" data-open-booking class="btn-solid">Reserve a table</button>
+            <button id="footer-track-btn" type="button" class="btn-outline">Track live order</button>
           </div>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div class="foot-base">
         <p>&copy; <span id="footer-year"></span> The Lay Lawn. All rights reserved.</p>
-        <div class="flex items-center gap-4">
-          <p class="font-serif italic text-stone-400">Crafted with botanical elegance &amp; zero MSG.</p>
-          <a href="/admin.html" class="text-stone-500 hover:text-gold-400 underline underline-offset-4 transition-colors">Staff &amp; QR Portal</a>
-        </div>
+        <a href="/admin.html">Staff &amp; QR portal</a>
       </div>
     </div>
   </footer>
@@ -912,7 +529,7 @@
   </button>
 
   <!-- Mobile Bottom Sticky Dock -->
-  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-t border-gold-500/25 px-3 py-2.5 flex items-center gap-2">
+  <div id="mobile-dock" class="sm:hidden fixed bottom-0 inset-x-0 z-40 px-3 py-2.5 flex items-center gap-2">
     <button
       id="mobile-qr-btn"
       type="button"
@@ -921,12 +538,12 @@
     <button
       id="mobile-cart-btn"
       type="button"
-      class="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-obsidian-950 font-bold text-[11px] uppercase tracking-wider shadow-gold-sm"
+      class="flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-full"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
       </svg>
-      <span>Order (<span id="mobile-cart-count">0</span>)</span>
+      <span>Your order · <span id="mobile-cart-count">0</span></span>
     </button>
   </div>
 
@@ -1323,9 +940,8 @@
 
       <div id="booking-form-view" class="p-6 sm:p-8">
         <div class="mb-6">
-          <p class="text-[11px] tracking-[0.28em] uppercase text-sakura-300 font-medium">The Lay Lawn Concierge</p>
           <h3 class="font-display text-2xl sm:text-3xl tracking-[0.12em] text-gold-foil uppercase mt-1">Reserve Your Table</h3>
-          <p class="text-xs sm:text-sm text-stone-400 mt-1">Book an advance table reservation beneath the cherry blossoms or inside our obsidian lounge.</p>
+          <p class="text-xs sm:text-sm text-stone-400 mt-1">Reserve a table on the lawn or in the lounge. We'll hold it for you.</p>
         </div>
 
         <form id="booking-form" class="space-y-4">
@@ -1359,16 +975,16 @@
             <span class="block text-[11px] uppercase tracking-wider text-gold-300 mb-2 font-medium">Seating Experience</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="seating-options">
               <button type="button" data-seating="Sakura Lawn" class="seating-btn active-seating text-left p-3 rounded-2xl border transition-all">
-                <span class="block text-xs font-semibold text-sakura-300">Sakura Lawn</span>
-                <span class="block text-[11px] text-stone-400 mt-0.5">Open-air blossom garden</span>
+                <span class="block text-xs font-semibold text-gold-300">On the lawn</span>
+                <span class="block text-[11px] text-stone-400 mt-0.5">Open air, under the string lights</span>
               </button>
               <button type="button" data-seating="Obsidian Lounge" class="seating-btn text-left p-3 rounded-2xl border transition-all">
-                <span class="block text-xs font-semibold text-gold-300">Obsidian Lounge</span>
-                <span class="block text-[11px] text-stone-400 mt-0.5">Plush candlelit indoor</span>
+                <span class="block text-xs font-semibold text-gold-300">The lounge</span>
+                <span class="block text-[11px] text-stone-400 mt-0.5">Indoors, by candlelight</span>
               </button>
               <button type="button" data-seating="Private Cabana" class="seating-btn text-left p-3 rounded-2xl border transition-all">
-                <span class="block text-xs font-semibold text-emerald-400">Private Cabana</span>
-                <span class="block text-[11px] text-stone-400 mt-0.5">Intimate curated enclave</span>
+                <span class="block text-xs font-semibold text-gold-300">Private cabana</span>
+                <span class="block text-[11px] text-stone-400 mt-0.5">A quieter corner for your party</span>
               </button>
             </div>
           </div>
@@ -1417,7 +1033,7 @@
             </div>
             <div>
               <span class="block text-[10px] uppercase tracking-widest text-stone-400">Seating</span>
-              <span id="confirm-seating" class="font-semibold text-sakura-300"></span>
+              <span id="confirm-seating" class="font-semibold text-gold-300"></span>
             </div>
           </div>
 
@@ -1689,10 +1305,10 @@
           mobileQrBtn.className = 'flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 text-emerald-300 text-[11px] font-semibold';
           mobileQrBtn.innerHTML = `<span>✓ Dine-In Ready</span>`;
 
-          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 backdrop-blur-md text-emerald-300 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-emeraldChef/30 active:scale-[0.98] transition-all';
-          heroQrBtn.innerHTML = `<span>✓ Book Dine-In Order (QR Active)</span>`;
+          if (heroQrBtn) heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-emeraldChef/60 bg-emeraldChef/20 backdrop-blur-md text-emerald-300 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-emeraldChef/30 active:scale-[0.98] transition-all';
+          if (heroQrBtn) heroQrBtn.innerHTML = `<span>✓ Book Dine-In Order (QR Active)</span>`;
 
-          heroBanner.innerHTML = `
+          if (heroBanner) heroBanner.innerHTML = `
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-emeraldChef/15 border border-emeraldChef/45 text-xs text-emerald-200 backdrop-blur-md">
               <span>✓ Restaurant QR Verified (${escapeHTML(state.qrSession.label)}) — Enter your table number in Order Cart to book your meal.</span>
             </div>
@@ -1716,14 +1332,14 @@
             </svg>
             <span>Scan QR (Table)</span>`;
 
-          heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all';
-          heroQrBtn.innerHTML = `
+          if (heroQrBtn) heroQrBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-sakura-400/55 bg-obsidian-900/80 backdrop-blur-md text-sakura-200 font-semibold text-xs sm:text-sm tracking-[0.12em] uppercase hover:bg-sakura-400/15 hover:border-sakura-300 active:scale-[0.98] transition-all';
+          if (heroQrBtn) heroQrBtn.innerHTML = `
             <svg class="w-4 h-4 text-sakura-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             <span>Scan QR to Book Table Order</span>`;
 
-          heroBanner.innerHTML = `
+          if (heroBanner) heroBanner.innerHTML = `
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-obsidian-900/80 border border-sakura-400/30 text-xs text-stone-300 backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-sakura-400"></span>
               <span>In-restaurant order booking is <strong class="text-sakura-300">locked</strong> until you scan the table QR code &bull; <strong class="text-gold-300">Cash on Delivery</strong> is open!</span>
@@ -2076,135 +1692,86 @@
          F. RENDER SPOTLIGHT & MENU SECTIONS
          ------------------------------------------------------------------- */
       function renderSpotlight() {
+        // The signatures grid was retired in the redesign; spotlight data stays in menu-data.js.
         const grid = document.getElementById('spotlight-grid');
-        grid.innerHTML = SPOTLIGHT_DISHES.map((dish, idx) => {
-          const badges = [
-            dish.special ? getChefBadgeHTML() : '',
-            dish.spicy ? getSpicyBadgeHTML() : '',
-          ].join('');
+        if (!grid) return;
+      }
 
-          return `
-            <article
-              class="tilt-card group relative rounded-3xl p-6 bg-gradient-to-br ${dish.accent} border border-gold-500/20 hover:border-gold-400/55 shadow-xl overflow-hidden flex flex-col justify-between"
-              data-spotlight-index="${idx}"
-            >
-              <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gold-500/10 blur-2xl group-hover:bg-gold-400/20 transition-colors pointer-events-none"></div>
+      const SECTION_NOTES = {
+        'basmati-ki-banawat': 'Fragrant rice. Timeless flavours.',
+        'breads-basket': 'Fresh from the tandoor',
+        'simmering-soups': 'Simmered slow, served hot',
+        'fresh-salads': 'Crisp, cool and fresh',
+        'hors-d-oeuvre': 'Small plates to start',
+        'western-nibbles': 'From the continental kitchen',
+        'pizza-thin-crust': 'Thin crust pizzas',
+        'oven-gratinated': 'Baked under a golden crust',
+        'sher-e-kebabs': 'From the clay oven',
+        'classic-traditional-sets': 'Complete traditional sets',
+        'oriental-kitchen': 'Tangra style, wok tossed',
+        'delhi-ki-galiyon-se': 'Gravies from the lanes of Delhi',
+        'mughal-e-darbar': 'Rich Mughlai classics',
+        'from-the-bengal': "Kolkata's own",
+      };
 
-              <div class="tilt-card-inner relative z-10">
-                <div class="flex items-center justify-between gap-3 mb-4">
-                  <div class="w-12 h-12 rounded-2xl bg-obsidian-950/80 border border-gold-500/30 flex items-center justify-center shadow-inner">
-                    ${getSpotlightIconSVG(dish.icon)}
-                  </div>
-                  <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                    ${getDietIndicatorHTML(dish.diet)}
-                    ${badges}
-                  </div>
-                </div>
+      const RAIL_LABELS = { 'basmati-ki-banawat': 'Basmati' };
 
-                <p class="text-[10px] tracking-[0.24em] uppercase text-sakura-300/90 font-semibold">${escapeHTML(dish.category)}</p>
-                <h3 class="font-display text-lg sm:text-xl tracking-wide text-gold-300 group-hover:text-gold-400 transition-colors mt-1 leading-snug">
-                  ${escapeHTML(dish.title)}
-                </h3>
-                <p class="text-xs sm:text-sm text-stone-300/85 mt-2.5 leading-relaxed">
-                  ${escapeHTML(dish.desc)}
-                </p>
-              </div>
-
-              <div class="tilt-card-inner relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                <span class="font-bold text-base sm:text-lg text-gold-400 tracking-wide">${escapeHTML(dish.priceDisplay)}</span>
-                <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    data-jump-cat="${escapeHTML(dish.categoryId)}"
-                    class="px-3 py-1.5 rounded-full text-[11px] font-medium text-stone-300 hover:text-gold-300 border border-white/10 hover:border-gold-500/40 transition"
-                  >
-                    In Menu
-                  </button>
-                  <button
-                    type="button"
-                    data-add-spotlight="${idx}"
-                    class="px-3.5 py-1.5 rounded-full bg-gold-500/15 hover:bg-gold-500 text-gold-300 hover:text-obsidian-950 border border-gold-500/45 text-[11px] font-semibold tracking-wider uppercase transition-all"
-                  >
-                    + Order
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.tilt-card').forEach((card) => {
-          card.addEventListener('mousemove', (e) => {
-            if (window.innerWidth < 768) return;
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
-          });
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-          });
-        });
-
-        grid.querySelectorAll('[data-jump-cat]').forEach((btn) => {
-          btn.addEventListener('click', () => scrollToCategory(btn.dataset.jumpCat));
-        });
-        grid.querySelectorAll('[data-add-spotlight]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const dish = SPOTLIGHT_DISHES[Number(btn.dataset.addSpotlight)];
-            const normalizedVariants = dish.variants.map((v) => ({
-              label: v.label,
-              price: v.price,
-              canonicalName: v.canonicalName || dish.menuName,
-              canonicalVariant: v.canonicalVariant || v.label,
-            }));
-            handleAddItemClick({
-              name: dish.menuName,
-              desc: dish.desc,
-              variants: normalizedVariants,
-            });
-          });
-        });
+      function titleCase(str) {
+        return String(str)
+          .toLowerCase()
+          .replace(/(^|[\s(\/"'-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
       }
 
       function renderCategoryPills() {
         const container = document.getElementById('category-pills-container');
-        container.innerHTML = MENU_DATA.map((cat) => {
-          const isActive = cat.id === state.activeCategoryId;
-          return `
-            <button
-              type="button"
-              data-cat-pill="${escapeHTML(cat.id)}"
-              class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all border ${
-                isActive
-                  ? 'bg-gold-500/20 text-gold-300 border-gold-400/70 shadow-gold-sm'
-                  : 'bg-obsidian-800/70 text-stone-400 border-white/10 hover:text-stone-200 hover:border-gold-500/35'
-              }"
-            >
-              ${escapeHTML(cat.shortTitle)}
-            </button>
-          `;
-        }).join('');
+        container.innerHTML =
+          `<span class="rail-marker" aria-hidden="true"></span>` +
+          MENU_DATA.map((cat) => {
+            const isActive = cat.id === state.activeCategoryId;
+            const label = RAIL_LABELS[cat.id] || cat.shortTitle;
+            return `<button type="button" data-cat-pill="${escapeHTML(cat.id)}" class="cat-pill" aria-current="${isActive}">${escapeHTML(label)}</button>`;
+          }).join('');
 
         container.querySelectorAll('.cat-pill').forEach((pill) => {
           pill.addEventListener('click', () => scrollToCategory(pill.dataset.catPill));
         });
+        requestAnimationFrame(() => moveRailMarker(state.activeCategoryId, false));
       }
+
+      function moveRailMarker(catId, animate = true) {
+        const container = document.getElementById('category-pills-container');
+        const marker = container && container.querySelector('.rail-marker');
+        const pill = container && container.querySelector(`[data-cat-pill="${CSS.escape(catId || '')}"]`);
+        if (!marker) return;
+        if (!pill) { marker.style.opacity = '0'; return; }
+        if (!animate) marker.style.transition = 'none';
+        marker.style.opacity = '1';
+        marker.style.height = `${pill.offsetHeight}px`;
+        marker.style.transform = `translateY(${pill.offsetTop}px)`;
+        if (!animate) requestAnimationFrame(() => { marker.style.transition = ''; });
+      }
+
+      const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+      let spyLockUntil = 0;
 
       function updateActiveCategoryPill(catId) {
         if (state.activeCategoryId === catId) return;
         state.activeCategoryId = catId;
         document.querySelectorAll('.cat-pill').forEach((pill) => {
           const active = pill.dataset.catPill === catId;
-          pill.className = `cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all border ${
-            active
-              ? 'bg-gold-500/20 text-gold-300 border-gold-400/70 shadow-gold-sm'
-              : 'bg-obsidian-800/70 text-stone-400 border-white/10 hover:text-stone-200 hover:border-gold-500/35'
-          }`;
+          pill.setAttribute('aria-current', String(active));
           if (active) {
-            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            const rail = pill.closest('.rail');
+            if (rail) {
+              if (rail.scrollWidth > rail.clientWidth + 4) {
+                rail.scrollTo({ left: pill.offsetLeft - rail.clientWidth / 2 + pill.offsetWidth / 2, behavior: scrollBehavior() });
+              } else if (rail.scrollHeight > rail.clientHeight + 4) {
+                rail.scrollTo({ top: pill.offsetTop - rail.clientHeight / 2, behavior: scrollBehavior() });
+              }
+            }
           }
         });
+        moveRailMarker(catId);
       }
 
       function scrollToCategory(catId) {
@@ -2220,9 +1787,17 @@
           return;
         }
         updateActiveCategoryPill(catId);
-        const yOffset = -195;
-        const y = target.getBoundingClientRect().top + window.scrollY + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        // Hold the scroll spy until the programmatic scroll settles (scrollend, or no scroll movement for 150ms as a fallback).
+        spyLockUntil = Infinity;
+        let idle;
+        const unlock = () => { spyLockUntil = 0; clearTimeout(idle); window.removeEventListener('scrollend', unlock); window.removeEventListener('scroll', onScroll); };
+        const onScroll = () => { clearTimeout(idle); idle = setTimeout(unlock, 150); };
+        window.addEventListener('scrollend', unlock);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        idle = setTimeout(unlock, 400);
+        // A category jump passes sections the reader never stops at: show them settled instead of revealing mid-flight.
+        document.querySelectorAll('.menu-section.pre').forEach((sec) => sec.classList.remove('pre'));
+        target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       }
 
       function matchesItem(item, categoryTitle, subgroupLabel = '') {
@@ -2237,13 +1812,20 @@
         return haystack.includes(q);
       }
 
-      function createDishCardHTML(item, cardIndex) {
-        const delay = Math.min(cardIndex * 24, 320);
-        const badges = [
-          item.special ? getChefBadgeHTML() : '',
-          item.spicy ? getSpicyBadgeHTML() : '',
-        ].join('');
+      function dietHTML(diet) {
+        if (diet === 'veg') return `<span class="diet"><i class="v"></i>Veg</span>`;
+        if (diet === 'nonveg') return `<span class="diet"><i class="n"></i>Non-veg</span>`;
+        return `<span class="diet"><i class="v"></i><i class="n"></i>Veg / Non-veg</span>`;
+      }
 
+      function formatPrice(item) {
+        const prices = item.variants.map((v) => v.price);
+        const min = Math.min(...prices);
+        const max = Math.max(...prices);
+        return min === max ? `₹${min}` : `₹${min}–${max}`;
+      }
+
+      function createDishCardHTML(item, cardIndex) {
         const existingQty = state.cart
           .filter((s) => s.name === item.name)
           .reduce((acc, s) => acc + s.qty, 0);
@@ -2254,55 +1836,43 @@
           variants: item.variants,
         }));
 
+        const showDesc = item.desc && item.desc.replace(/[•\s]/g, '').toLowerCase() !== item.variants.map((v) => v.label).join('').replace(/\s/g, '').toLowerCase();
+        const options = item.variants.length > 1 ? `<span class="sec-count">${item.variants.length} options</span>` : '';
+
         return `
-          <div class="dish-card card-animate rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5" style="animation-delay: ${delay}ms">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-2.5 min-w-0">
-                  <div class="mt-1">${getDietIndicatorHTML(item.diet)}</div>
-                  <h4 class="font-sans font-bold text-sm sm:text-[15px] text-gold-400 tracking-wide leading-snug uppercase">
-                    ${escapeHTML(item.name)}
-                  </h4>
-                </div>
-                <span class="shrink-0 font-bold text-sm sm:text-[15px] text-gold-300 whitespace-nowrap">
-                  ${escapeHTML(item.priceDisplay)}
-                </span>
-              </div>
-
-              ${badges ? `<div class="flex items-center gap-1.5 flex-wrap mt-2 pl-6">${badges}</div>` : ''}
-
-              <p class="text-xs sm:text-[13px] text-stone-300/80 mt-2 pl-6 leading-relaxed">
-                ${escapeHTML(item.desc)}
-              </p>
+          <article class="dish" style="--i:${Math.min(cardIndex, 12)}">
+            <div class="dish-top">
+              <h3 class="dish-name">${escapeHTML(titleCase(item.name))}</h3>
+              <span class="dish-lead" aria-hidden="true"></span>
+              <span class="dish-price">${escapeHTML(formatPrice(item))}</span>
             </div>
-
-            <div class="flex items-center justify-between gap-2 pl-6 pt-2 border-t border-white/[0.06]">
-              <span class="text-[11px] text-stone-500">
-                ${item.variants.length > 1 ? `${item.variants.length} options available` : 'Prepared fresh • Zero MSG'}
+            <div class="dish-meta">
+              <span class="meta-info">
+                ${dietHTML(item.diet)}
+                ${item.special ? `<span class="tag">Chef's special</span>` : ''}
+                ${item.spicy ? `<span class="tag spicy">Spicy</span>` : ''}
+                ${options}
               </span>
-              <button
-                type="button"
-                data-add-dish="${encodedItem}"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all ${
-                  existingQty > 0
-                    ? 'bg-emeraldChef/25 border border-emeraldChef/60 text-emerald-300 hover:bg-emeraldChef hover:text-white'
-                    : 'bg-obsidian-800 border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-obsidian-950 hover:border-gold-400'
-                }"
-              >
-                <span>${existingQty > 0 ? `+ In Order (${existingQty})` : '+ Add to Order'}</span>
+              <button type="button" data-add-dish="${encodedItem}" class="dish-add${existingQty > 0 ? ' in-order' : ''}" aria-label="${existingQty > 0 ? `Add another ${escapeHTML(titleCase(item.name))}, ${existingQty} in order` : `Add ${escapeHTML(titleCase(item.name))} to order`}">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+                <span>${existingQty > 0 ? `In order · ${existingQty}` : 'Add'}</span>
               </button>
             </div>
-          </div>
+            ${showDesc ? `<p class="dish-desc">${escapeHTML(item.desc)}</p>` : ''}
+          </article>
         `;
       }
 
       let sectionObserver = null;
       let scrollSpyObserver = null;
+      let menuHasRendered = false;
 
       function renderMenuSections() {
         const container = document.getElementById('menu-sections-container');
         const emptyState = document.getElementById('menu-empty-state');
         const counterEl = document.getElementById('results-counter');
+        const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('still');
+        const isFiltering = Boolean(state.searchQuery.trim()) || state.activeFilter !== 'all';
 
         let totalMatched = 0;
         let sectionsHTML = '';
@@ -2310,70 +1880,38 @@
         MENU_DATA.forEach((category) => {
           let innerHTML = '';
           let catMatchCount = 0;
+          let idx = 0;
 
           if (category.subgroups) {
             category.subgroups.forEach((sg) => {
               const filtered = sg.items.filter((item) => matchesItem(item, category.title, sg.label));
               if (filtered.length > 0) {
                 catMatchCount += filtered.length;
-                const toneClass =
-                  sg.tone === 'nonveg'
-                    ? 'text-chiliRed border-chiliRed/30 bg-chiliRed/10'
-                    : sg.tone === 'veg'
-                    ? 'text-emerald-400 border-emeraldChef/35 bg-emeraldChef/10'
-                    : sg.tone === 'sakura'
-                    ? 'text-sakura-300 border-sakura-400/35 bg-sakura-400/10'
-                    : 'text-gold-300 border-gold-500/35 bg-gold-500/10';
-
-                innerHTML += `
-                  <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-bold tracking-[0.18em] uppercase ${toneClass}">
-                      <span>${escapeHTML(sg.label)}</span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      ${filtered.map((item, idx) => createDishCardHTML(item, idx)).join('')}
-                    </div>
-                  </div>
-                `;
+                innerHTML += `<p class="sub-label">${escapeHTML(titleCase(sg.label))}</p>`;
+                innerHTML += filtered.map((item) => createDishCardHTML(item, idx++)).join('');
               }
             });
           } else {
             const filtered = category.items.filter((item) => matchesItem(item, category.title));
             if (filtered.length > 0) {
               catMatchCount += filtered.length;
-              innerHTML = `
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${filtered.map((item, idx) => createDishCardHTML(item, idx)).join('')}
-                </div>
-              `;
+              innerHTML = filtered.map((item) => createDishCardHTML(item, idx++)).join('');
             }
           }
 
           if (catMatchCount > 0) {
             totalMatched += catMatchCount;
+            const note = category.subtitle
+              ? `<p class="sec-note plain">${escapeHTML(category.subtitle)}</p>`
+              : `<p class="sec-note">${escapeHTML(SECTION_NOTES[category.id] || '')}${isFiltering ? ` <span class="sec-count">· ${catMatchCount} ${catMatchCount === 1 ? 'dish' : 'dishes'}</span>` : ''}</p>`;
             sectionsHTML += `
-              <section id="cat-${escapeHTML(category.id)}" data-menu-category="${escapeHTML(category.id)}" class="reveal-section space-y-6 scroll-mt-48">
-                <div>
-                  <div class="flex items-center gap-4 sm:gap-5">
-                    <h3 class="font-display text-2xl sm:text-3xl tracking-[0.12em] text-stone-100 uppercase">
-                      ${escapeHTML(category.title)}
-                    </h3>
-                    <div class="gold-divider-dot shrink-0"></div>
-                    <div class="gold-divider-line"></div>
-                    <span class="hidden sm:inline-block text-[11px] font-medium text-stone-500 tracking-wider shrink-0">
-                      ${catMatchCount} ${catMatchCount === 1 ? 'dish' : 'dishes'}
-                    </span>
-                  </div>
-                  ${
-                    category.subtitle
-                      ? `<p class="text-xs sm:text-sm text-sakura-300/90 mt-2 tracking-wide font-medium">${escapeHTML(category.subtitle)}</p>`
-                      : ''
-                  }
-                </div>
-
-                <div class="space-y-8">
-                  ${innerHTML}
-                </div>
+              <section id="cat-${escapeHTML(category.id)}" data-menu-category="${escapeHTML(category.id)}" class="menu-section reveal-section${allowMotion && !menuHasRendered ? ' pre' : ''}" aria-labelledby="h-${escapeHTML(category.id)}">
+                <header class="sec-head">
+                  <svg class="sec-mark" aria-hidden="true"><use href="#lotus" /></svg>
+                  <h2 id="h-${escapeHTML(category.id)}" class="sec-title" title="${escapeHTML(titleCase(category.title))}">${escapeHTML(RAIL_LABELS[category.id] || category.shortTitle)}</h2>
+                  ${note}
+                </header>
+                <div class="dish-cols">${innerHTML}</div>
               </section>
             `;
           }
@@ -2382,14 +1920,15 @@
         if (totalMatched === 0) {
           container.innerHTML = '';
           emptyState.classList.remove('hidden');
-          counterEl.textContent = '0 dishes found';
+          counterEl.textContent = '';
         } else {
           emptyState.classList.add('hidden');
           container.innerHTML = sectionsHTML;
-          counterEl.textContent = `Showing ${totalMatched} ${totalMatched === 1 ? 'dish' : 'dishes'}`;
+          counterEl.textContent = isFiltering ? `${totalMatched} ${totalMatched === 1 ? 'dish' : 'dishes'} shown` : '';
           bindMenuCardListeners();
           initScrollObservers();
         }
+        menuHasRendered = true;
       }
 
       function bindMenuCardListeners() {
@@ -2418,7 +1957,7 @@
               }
             });
           },
-          { threshold: 0.06, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.02, rootMargin: '0px 0px -8% 0px' }
         );
 
         document.querySelectorAll('.reveal-section').forEach((el) => sectionObserver.observe(el));
@@ -2428,15 +1967,103 @@
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 const catId = entry.target.dataset.menuCategory;
-                if (catId) updateActiveCategoryPill(catId);
+                if (catId && Date.now() > spyLockUntil) updateActiveCategoryPill(catId);
               }
             });
           },
-          { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
+          { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
         );
 
         document.querySelectorAll('[data-menu-category]').forEach((el) => scrollSpyObserver.observe(el));
       }
+
+      /* Hero booking bar: collects date, time and guests, then hands off to the reservation modal. */
+      const BOOKING_SLOTS = ['12:30 PM', '01:30 PM', '02:30 PM', '06:30 PM', '07:30 PM', '08:30 PM', '09:30 PM', '10:30 PM'];
+      const GUEST_VALUES = ['1 Guest', '2 Guests', '3 Guests', '4 Guests', '5 Guests', '6 Guests', '8 Guests', '10 Guests', '12+ Guests (Group Dining)'];
+
+      function toISODate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function hoursFor(day) {
+        // Mon–Thu 12:00 PM – 11:30 PM; Fri–Sun 12:00 PM – 12:30 AM
+        return day === 0 || day >= 5 ? '12 PM – 12:30 AM' : '12 PM – 11:30 PM';
+      }
+
+      function initPastHero() {
+        const bar = document.getElementById('hero-booking');
+        if (!bar || !('IntersectionObserver' in window)) { document.body.classList.add('past-hero'); return; }
+        new IntersectionObserver(([e]) => {
+          document.body.classList.toggle('past-hero', !e.isIntersecting && e.boundingClientRect.top < 0);
+        }).observe(bar);
+      }
+
+      function initHeroBooking() {
+        const form = document.getElementById('hero-booking');
+        if (!form) return;
+        const dateSel = document.getElementById('hb-date');
+        const timeSel = document.getElementById('hb-time');
+        const guestSel = document.getElementById('hb-guests');
+        const out = (k) => form.querySelector(`[data-bk-out="${k}"]`);
+
+        const now = new Date();
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const dateOpts = [];
+        for (let i = 0; i < 21; i += 1) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const label = i === 0 ? 'Tonight' : i === 1 ? 'Tomorrow' : `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]}`;
+          dateOpts.push(`<option value="${toISODate(d)}">${label}</option>`);
+        }
+        dateSel.innerHTML = dateOpts.join('');
+        timeSel.innerHTML = BOOKING_SLOTS.map((s) => `<option value="${s}">${s.replace(/^0/, '')}</option>`).join('');
+        guestSel.innerHTML = GUEST_VALUES.map((g) => `<option value="${g}">${g.replace(/ Guests?$/, '').replace(' (Group Dining)', ' (group)')}</option>`).join('');
+        timeSel.value = '08:30 PM';
+        guestSel.value = '2 Guests';
+
+        const sync = () => {
+          out('date').textContent = dateSel.options[dateSel.selectedIndex].text;
+          out('time').textContent = timeSel.options[timeSel.selectedIndex].text;
+          out('guests').textContent = guestSel.options[guestSel.selectedIndex].text;
+          const picked = new Date(`${dateSel.value}T12:00:00`);
+          const isToday = dateSel.selectedIndex === 0;
+          document.getElementById('hb-hours').textContent = `${isToday ? 'Open today' : `Open ${dayNames[picked.getDay()]}`} ${hoursFor(picked.getDay())}`;
+        };
+        [dateSel, timeSel, guestSel].forEach((s) => s.addEventListener('change', sync));
+        sync();
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.selectedTime = timeSel.value;
+          const bookDate = document.getElementById('book-date');
+          if (bookDate) bookDate.value = dateSel.value;
+          const bookGuests = document.getElementById('book-guests');
+          if (bookGuests) bookGuests.value = guestSel.value;
+          const opener = document.querySelector('[data-open-booking]');
+          if (opener) opener.click();
+          const slotBtn = document.querySelector(`[data-time-slot="${timeSel.value}"]`);
+          if (slotBtn) slotBtn.click();
+          setTimeout(() => { const n = document.getElementById('book-name'); if (n) n.focus(); }, 60);
+        });
+      }
+
+      function initFilterMenu() {
+        const toggle = document.getElementById('filter-toggle');
+        const menu = document.getElementById('filter-menu');
+        if (!toggle || !menu) return;
+        const close = () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !menu.classList.contains('open');
+          menu.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        menu.addEventListener('click', (e) => { if (e.target.closest('.filter-pill')) close(); });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.tool-filter')) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      }
+
+      window.addEventListener('resize', () => moveRailMarker(state.activeCategoryId, false));
 
       /* -------------------------------------------------------------------
          G. CART, BILL CALCULATION & DUAL CHECKOUT (COD + QR DINE-IN)
@@ -2530,7 +2157,10 @@
         const deliveryFee = isDelivery && subtotal > 0 ? (subtotal >= 499 ? 0 : 40) : 0;
         const grandTotal = subtotal + gstAmount + deliveryFee;
 
-        document.getElementById('nav-cart-count').textContent = totalQty;
+        const navCount = document.getElementById('nav-cart-count');
+        navCount.textContent = totalQty;
+        navCount.dataset.zero = String(totalQty === 0);
+        document.body.classList.toggle('has-cart', totalQty > 0);
         document.getElementById('fab-cart-badge').textContent = totalQty;
         document.getElementById('fab-cart-total').textContent = `₹${subtotal.toLocaleString('en-IN')} subtotal`;
         document.getElementById('fab-cart-label').textContent = state.qrSession ? 'Book Table / COD' : 'Order COD';
@@ -2953,11 +2583,11 @@
         const clearBtn = document.getElementById('menu-search-clear');
 
         const placeholders = [
-          "Search for 'spicy chilli guava'",
-          "Search for 'red pepper paneer'",
-          "Search for 'murgh rozali kebab'",
-          "Search for 'del borne mixed sauce'",
-          "Search for 'vegetarian thai green curry'",
+          "Search dishes",
+          "Try 'biriyani'",
+          "Try 'chilli chicken'",
+          "Try 'paneer'",
+          "Try 'prawn'",
         ];
         let phIdx = 0;
         setInterval(() => {
@@ -3004,10 +2634,11 @@
       function updateFilterPillStyles() {
         document.querySelectorAll('.filter-pill').forEach((pill) => {
           const isActive = pill.dataset.filter === state.activeFilter;
+          pill.classList.toggle('active-filter', isActive);
+          pill.setAttribute('aria-checked', String(isActive));
           if (isActive) {
-            pill.className = 'filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all bg-gold-500 text-obsidian-950 border-gold-400 shadow-gold-sm';
-          } else {
-            pill.className = 'filter-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all bg-obsidian-800/80 text-stone-300 border-white/12 hover:border-gold-500/45 hover:text-gold-300';
+            const label = document.getElementById('filter-label');
+            if (label) label.textContent = pill.textContent.trim();
           }
         });
       }
@@ -3146,7 +2777,7 @@
             document.getElementById('confirm-name').textContent = r.customerName;
             document.getElementById('confirm-guests').textContent = r.guests;
             document.getElementById('confirm-datetime').textContent = `${formattedDate} • ${r.timeSlot}`;
-            document.getElementById('confirm-seating').textContent = r.seating;
+            document.getElementById('confirm-seating').textContent = ({ 'Sakura Lawn': 'On the lawn', 'Obsidian Lounge': 'The lounge', 'Private Cabana': 'Private cabana' })[r.seating] || r.seating;
 
             const noteEl = document.getElementById('confirm-shortlist-note');
             const shortlistedQty = state.cart.reduce((s, i) => s + i.qty, 0);
@@ -3234,7 +2865,7 @@
         };
         document.getElementById('nav-qr-btn').addEventListener('click', handleQrButtonClick);
         document.getElementById('mobile-qr-btn').addEventListener('click', handleQrButtonClick);
-        document.getElementById('hero-qr-action-btn').addEventListener('click', handleQrButtonClick);
+        document.getElementById('hero-qr-action-btn')?.addEventListener('click', handleQrButtonClick);
         document.getElementById('drawer-scan-qr-btn').addEventListener('click', () => {
           closeCartDrawer();
           openQrScannerModal();
@@ -3253,7 +2884,7 @@
         document.getElementById('dinein-browse-menu-btn').addEventListener('click', () => {
           closeCartDrawer();
           const menuEl = document.getElementById('menu');
-          if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth' });
+          if (menuEl) menuEl.scrollIntoView({ behavior: scrollBehavior() });
         });
 
         // Quick table chips
@@ -3387,6 +3018,9 @@
         renderMenuSections();
         updateCartUI();
         initBookingModal();
+        initHeroBooking();
+        initPastHero();
+        initFilterMenu();
         initChromeInteractions();
         initQrGateState();
       });

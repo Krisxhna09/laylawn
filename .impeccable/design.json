@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T04:55:01.247Z",
+  "title": "Design System: The Lay Lawn",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Lawn Night Ink",
+        "tonalRamp": [
+          "oklch(15% 0.004 75)",
+          "oklch(25% 0.004 75)",
+          "oklch(35% 0.008 75)",
+          "oklch(48% 0.008 75)",
+          "oklch(60% 0.008 75)",
+          "oklch(72% 0.008 75)",
+          "oklch(84% 0.008 75)",
+          "oklch(95% 0.004 75)"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "tonalRamp": [
+          "oklch(15% 0.004 75)",
+          "oklch(25% 0.004 75)",
+          "oklch(35% 0.008 75)",
+          "oklch(48% 0.008 75)",
+          "oklch(60% 0.008 75)",
+          "oklch(72% 0.008 75)",
+          "oklch(84% 0.008 75)",
+          "oklch(95% 0.004 75)"
+        ]
+      },
+      "ink-panel": {
+        "role": "neutral",
+        "displayName": "Panel Ink",
+        "tonalRamp": [
+          "oklch(15% 0.005 75)",
+          "oklch(25% 0.005 75)",
+          "oklch(35% 0.010 75)",
+          "oklch(48% 0.010 75)",
+          "oklch(60% 0.010 75)",
+          "oklch(72% 0.010 75)",
+          "oklch(84% 0.010 75)",
+          "oklch(95% 0.005 75)"
+        ]
+      },
+      "brass": {
+        "role": "primary",
+        "displayName": "Lantern Brass",
+        "tonalRamp": [
+          "oklch(15% 0.060 88)",
+          "oklch(25% 0.060 88)",
+          "oklch(35% 0.120 88)",
+          "oklch(48% 0.120 88)",
+          "oklch(60% 0.120 88)",
+          "oklch(72% 0.120 88)",
+          "oklch(84% 0.120 88)",
+          "oklch(95% 0.060 88)"
+        ]
+      },
+      "brass-bright": {
+        "role": "primary",
+        "displayName": "Struck Brass",
+        "tonalRamp": [
+          "oklch(15% 0.060 88)",
+          "oklch(25% 0.060 88)",
+          "oklch(35% 0.120 88)",
+          "oklch(48% 0.120 88)",
+          "oklch(60% 0.120 88)",
+          "oklch(72% 0.120 88)",
+          "oklch(84% 0.120 88)",
+          "oklch(95% 0.060 88)"
+        ]
+      },
+      "brass-deep": {
+        "role": "primary",
+        "displayName": "Antique Brass",
+        "tonalRamp": [
+          "oklch(15% 0.055 85)",
+          "oklch(25% 0.055 85)",
+          "oklch(35% 0.110 85)",
+          "oklch(48% 0.110 85)",
+          "oklch(60% 0.110 85)",
+          "oklch(72% 0.110 85)",
+          "oklch(84% 0.110 85)",
+          "oklch(95% 0.055 85)"
+        ]
+      },
+      "brass-strap": {
+        "role": "primary",
+        "displayName": "Strap Brass",
+        "tonalRamp": [
+          "oklch(15% 0.055 87)",
+          "oklch(25% 0.055 87)",
+          "oklch(35% 0.110 87)",
+          "oklch(48% 0.110 87)",
+          "oklch(60% 0.110 87)",
+          "oklch(72% 0.110 87)",
+          "oklch(84% 0.110 87)",
+          "oklch(95% 0.055 87)"
+        ]
+      },
+      "brass-rule": {
+        "role": "primary",
+        "displayName": "Old Brass Rule",
+        "tonalRamp": [
+          "oklch(15% 0.045 82)",
+          "oklch(25% 0.045 82)",
+          "oklch(35% 0.090 82)",
+          "oklch(48% 0.090 82)",
+          "oklch(60% 0.090 82)",
+          "oklch(72% 0.090 82)",
+          "oklch(84% 0.090 82)",
+          "oklch(95% 0.045 82)"
+        ]
+      },
+      "brass-line": {
+        "role": "primary",
+        "displayName": "Brass Line",
+        "canonical": "rgba(228, 192, 97, 0.22)"
+      },
+      "brass-wash": {
+        "role": "primary",
+        "displayName": "Brass Wash",
+        "canonical": "rgba(228, 192, 97, 0.14)"
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.006 85)",
+          "oklch(25% 0.006 85)",
+          "oklch(35% 0.012 85)",
+          "oklch(48% 0.012 85)",
+          "oklch(60% 0.012 85)",
+          "oklch(72% 0.012 85)",
+          "oklch(84% 0.012 85)",
+          "oklch(95% 0.006 85)"
+        ]
+      },
+      "ivory-bright": {
+        "role": "neutral",
+        "displayName": "Bright Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.005 85)",
+          "oklch(25% 0.005 85)",
+          "oklch(35% 0.010 85)",
+          "oklch(48% 0.010 85)",
+          "oklch(60% 0.010 85)",
+          "oklch(72% 0.010 85)",
+          "oklch(84% 0.010 85)",
+          "oklch(95% 0.005 85)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "tonalRamp": [
+          "oklch(15% 0.009 85)",
+          "oklch(25% 0.009 85)",
+          "oklch(35% 0.018 85)",
+          "oklch(48% 0.018 85)",
+          "oklch(60% 0.018 85)",
+          "oklch(72% 0.018 85)",
+          "oklch(84% 0.018 85)",
+          "oklch(95% 0.009 85)"
+        ]
+      },
+      "stone-dim": {
+        "role": "neutral",
+        "displayName": "Dim Stone",
+        "tonalRamp": [
+          "oklch(15% 0.010 85)",
+          "oklch(25% 0.010 85)",
+          "oklch(35% 0.020 85)",
+          "oklch(48% 0.020 85)",
+          "oklch(60% 0.020 85)",
+          "oklch(72% 0.020 85)",
+          "oklch(84% 0.020 85)",
+          "oklch(95% 0.010 85)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(243, 239, 230, 0.1)"
+      },
+      "veg": {
+        "role": "semantic",
+        "displayName": "Veg Green",
+        "tonalRamp": [
+          "oklch(15% 0.065 150)",
+          "oklch(25% 0.065 150)",
+          "oklch(35% 0.130 150)",
+          "oklch(48% 0.130 150)",
+          "oklch(60% 0.130 150)",
+          "oklch(72% 0.130 150)",
+          "oklch(84% 0.130 150)",
+          "oklch(95% 0.065 150)"
+        ]
+      },
+      "nonveg": {
+        "role": "semantic",
+        "displayName": "Non-veg Red",
+        "tonalRamp": [
+          "oklch(15% 0.085 27)",
+          "oklch(25% 0.085 27)",
+          "oklch(35% 0.170 27)",
+          "oklch(48% 0.170 27)",
+          "oklch(60% 0.170 27)",
+          "oklch(72% 0.170 27)",
+          "oklch(84% 0.170 27)",
+          "oklch(95% 0.085 27)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name only, uppercase brass, two lines with the article at 0.79em."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Menu section titles, uppercase brass, short category name."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Brand name beside the fleuron in nav and footer."
+      },
+      "title": {
+        "displayName": "Descriptor",
+        "purpose": "Hero descriptor line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dish names and prices (tabular lining numerals)."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Dish descriptions and meta, max 52ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked uppercase sub-labels and section straplines, below headings only."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Sentence-case control text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "docked-panel",
+        "value": "0 24px 48px -24px rgba(0,0,0,.9)",
+        "purpose": "Booking bar over the hero."
+      },
+      {
+        "name": "popover",
+        "value": "0 24px 48px -16px rgba(0,0,0,.85)",
+        "purpose": "Filter menu."
+      },
+      {
+        "name": "solid-action",
+        "value": "0 10px 22px -12px rgba(0,0,0,.8)",
+        "purpose": "Solid brass button at rest."
+      },
+      {
+        "name": "solid-action-hover",
+        "value": "0 14px 26px -12px rgba(0,0,0,.85)",
+        "purpose": "Solid brass button on hover, with a 1px lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House easing for every arrival and the rail glide."
+      },
+      {
+        "name": "rail-glide",
+        "value": "transform .38s, height .38s ease-out",
+        "purpose": "Signature: brass marker moving between rail categories."
+      },
+      {
+        "name": "headline-rise",
+        "value": "riseIn 1.4s ease-out (line 2 +0.12s), translateY(105%) to 0 inside a mask",
+        "purpose": "Focal move of the load sequence."
+      },
+      {
+        "name": "photo-settle",
+        "value": "1.2s ease-out, scale 1.07 and brightness .55 saturate .8 to rest",
+        "purpose": "Hero photo arrives from dim to lit."
+      },
+      {
+        "name": "bar-in",
+        "value": ".6s at .1s ease-out, opacity 0 and 12px up to rest",
+        "purpose": "Booking bar arrival."
+      },
+      {
+        "name": "rule-draw",
+        "value": ".9s at .3s ease-out, scaleX 0 to 1 from the left",
+        "purpose": "Hero closing rule."
+      },
+      {
+        "name": "copy-fade",
+        "value": ".7s at .25s / .32s ease-out, 12px up",
+        "purpose": "Descriptor and subline."
+      },
+      {
+        "name": "dish-stagger",
+        "value": "opacity .6s, transform .7s ease-out, 14px up, 45ms per row capped at 6",
+        "purpose": "Menu rows resolving per section."
+      },
+      {
+        "name": "underline-draw",
+        "value": "transform .45s ease-out",
+        "purpose": "Nav link hover underline."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.001ms, delays 0",
+        "purpose": "Everything settled from frame 0; ?still disables all motion for capture."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-condense",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "1023px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Brass Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action per view: Find a table.",
+      "html": "<button class=\"ds-btn-solid\">Find a table</button>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;justify-content:center;width:226px;height:48px;border:0;border-radius:999px;background:var(--brass, #e4c061);color:#16130c;font-family:'Zalando Sans', system-ui, sans-serif;font-weight:500;font-size:17px;letter-spacing:-0.01em;cursor:pointer;box-shadow:0 10px 22px -12px rgba(0,0,0,.8);transition:background-color .3s ease,transform .3s var(--ease-out, cubic-bezier(0.16,1,0.3,1)),box-shadow .3s ease}.ds-btn-solid:hover{background:#efcf78;transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(0,0,0,.85)}.ds-btn-solid:active{transform:none}.ds-btn-solid:focus-visible{outline:2px solid var(--brass, #e4c061);outline-offset:3px}"
+    },
+    {
+      "name": "Brass Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Every secondary action: Reserve, footer actions, resets.",
+      "html": "<button class=\"ds-btn-outline\">Reserve</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;min-width:136px;height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--brass, #e4c061);color:var(--brass, #e4c061);background:rgba(11,10,8,.35);font-family:'Zalando Sans', system-ui, sans-serif;font-size:16px;cursor:pointer;transition:background-color .3s ease,color .3s ease}.ds-btn-outline:hover{background:var(--brass, #e4c061);color:var(--ink, #0b0a08)}.ds-btn-outline:focus-visible{outline:2px solid var(--brass, #e4c061);outline-offset:3px}"
+    },
+    {
+      "name": "Add Pill",
+      "kind": "button",
+      "refersTo": "button-add",
+      "description": "Adds a dish to the COD order from a menu row.",
+      "html": "<button class=\"ds-add\">+ Add</button>",
+      "css": ".ds-add{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line, rgba(228,192,97,.22));background:transparent;color:var(--brass, #e4c061);font-family:'Zalando Sans', system-ui, sans-serif;font-size:13px;cursor:pointer;transition:background-color .25s ease,color .25s ease,border-color .25s ease}.ds-add:hover{background:var(--brass, #e4c061);color:var(--ink, #0b0a08);border-color:var(--brass, #e4c061)}.ds-add:focus-visible{outline:2px solid var(--brass, #e4c061);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Menu search pill; widens and rings brass on focus.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4-4\"/></svg><input placeholder=\"Search dishes\"></label>",
+      "css": ".ds-search{position:relative;display:inline-flex;align-items:center}.ds-search svg{position:absolute;left:12px;width:16px;height:16px;color:#8c8574}.ds-search input{width:230px;height:38px;padding:0 30px 0 36px;border-radius:999px;border:1px solid var(--hair, rgba(243,239,230,.1));background:rgba(16,15,12,.92);color:var(--ivory, #f3efe6);font-family:'Zalando Sans', system-ui, sans-serif;font-size:14px;caret-color:var(--brass, #e4c061);transition:border-color .3s ease,width .45s var(--ease-out, cubic-bezier(0.16,1,0.3,1))}.ds-search input::placeholder{color:#8c8574}.ds-search input:focus{outline:none;border-color:var(--brass, #e4c061);width:280px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Fleuron and wordmark left; sentence-case links with a drawn brass underline; Reserve outline pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><g fill=\"currentColor\"><path fill-rule=\"evenodd\" transform=\"translate(24 27.5)\" d=\"M0 0C-8.60 -7.50 -4.73 -20.00 0 -25C4.73 -20.00 8.60 -7.50 0 0ZM0 -5.50C-1.38 -10.00 -0.83 -15.50 0 -18.50C0.83 -15.50 1.38 -10.00 0 -5.50Z\"/><path fill-rule=\"evenodd\" transform=\"translate(24 28.5) rotate(-80)\" d=\"M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z\"/><path fill-rule=\"evenodd\" transform=\"translate(24 28.5) rotate(80)\" d=\"M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z\"/><path transform=\"translate(24 27) rotate(180)\" d=\"M0 0C-8.40 -5.55 -4.62 -14.80 0 -18.5C4.62 -14.80 8.40 -5.55 0 0Z\"/><ellipse transform=\"translate(14.4 13.2) rotate(-22)\" rx=\"2.9\" ry=\"4.4\"/><ellipse transform=\"translate(16.6 38.6) rotate(-35)\" rx=\"3.3\" ry=\"2.5\"/><ellipse transform=\"translate(33.6 13.2) rotate(22)\" rx=\"2.9\" ry=\"4.4\"/><ellipse transform=\"translate(31.4 38.6) rotate(35)\" rx=\"3.3\" ry=\"2.5\"/></g></svg><span>THE LAY LAWN</span></a><span class=\"ds-links\"><a class=\"ds-link\" href=\"#\">Menu</a><a class=\"ds-link\" href=\"#\">Visit</a><a class=\"ds-link\" href=\"#\">Order online</a><a class=\"ds-reserve\">Reserve</a></span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:32px;height:80px;padding:0 32px;background:var(--ink, #0b0a08)}.ds-brand{display:inline-flex;align-items:center;gap:14px;color:var(--brass, #e4c061);text-decoration:none}.ds-brand svg{width:44px;height:44px}.ds-brand span{font-family:Trirong, Georgia, serif;font-weight:500;font-size:30px;letter-spacing:.06em;line-height:1}.ds-links{display:flex;align-items:center;gap:36px}.ds-link{position:relative;padding:6px 0;color:var(--ivory, #f3efe6);font-family:'Zalando Sans', system-ui, sans-serif;font-size:16px;text-decoration:none}.ds-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brass, #e4c061);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out, cubic-bezier(0.16,1,0.3,1))}.ds-link:hover::after,.ds-link:focus-visible::after{transform:scaleX(1)}.ds-reserve{display:inline-flex;align-items:center;height:46px;padding:0 26px;border-radius:999px;border:1.5px solid var(--brass, #e4c061);color:var(--brass, #e4c061);font-family:'Zalando Sans', system-ui, sans-serif;font-size:16px;cursor:pointer;transition:background-color .3s,color .3s}.ds-reserve:hover{background:var(--brass, #e4c061);color:var(--ink, #0b0a08)}"
+    },
+    {
+      "name": "Booking Bar",
+      "kind": "custom",
+      "refersTo": "booking-bar",
+      "description": "Date, time, guests, the solid action and today's hours in one brass-edged panel docked across the hero.",
+      "html": "<form class=\"ds-bar\"><label class=\"ds-f\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"/></svg><span><small>Date</small><b>Tonight</b></span></label><label class=\"ds-f\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg><span><small>Time</small><b>8:30 PM</b></span></label><label class=\"ds-f\" tabindex=\"0\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"9\" cy=\"8.5\" r=\"3.2\"/><path d=\"M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2\"/></svg><span><small>Guests</small><b>2</b></span></label><div class=\"ds-cta\"><button type=\"button\">Find a table</button></div><p class=\"ds-hours\">Open today 12 PM – 11:30 PM</p></form>",
+      "css": ".ds-bar{display:grid;grid-template-columns:1fr 1fr 1fr auto 1fr;align-items:center;height:84px;border:1px solid rgba(228,192,97,.8);border-radius:12px;background:rgba(9,8,6,.82);box-shadow:0 24px 48px -24px rgba(0,0,0,.9);font-family:'Zalando Sans', system-ui, sans-serif}.ds-f{display:flex;align-items:center;gap:14px;height:100%;padding:0 20px;border-right:1px solid var(--hair, rgba(243,239,230,.1));cursor:pointer}.ds-f:focus-within,.ds-f:focus{background:rgba(228,192,97,.06);outline:none}.ds-f svg{width:24px;height:24px;color:var(--brass, #e4c061);flex:none}.ds-f span{display:flex;flex-direction:column}.ds-f small{font-size:13px;color:#ddd6c8}.ds-f b{font-weight:400;font-size:17px;color:#fff;letter-spacing:-.01em}.ds-cta{padding:0 20px}.ds-cta button{height:48px;padding:0 40px;border:0;border-radius:999px;background:var(--brass, #e4c061);color:#16130c;font-family:'Zalando Sans', system-ui, sans-serif;font-weight:500;font-size:17px;cursor:pointer;transition:background-color .3s}.ds-cta button:hover{background:#efcf78}.ds-hours{margin:0;height:60%;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--hair, rgba(243,239,230,.1));color:#fff;font-size:16px;white-space:nowrap;padding:0 16px}"
+    },
+    {
+      "name": "Category Rail",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Signature: one brass marker glides between categories over .38s as the menu scrolls.",
+      "html": "<ul class=\"ds-rail\"><span class=\"ds-marker\"></span><li><button aria-current=\"true\">Basmati</button></li><li><button>Breads</button></li><li><button>Soups</button></li><li><button>Salads</button></li></ul>",
+      "css": ".ds-rail{position:relative;list-style:none;margin:0;padding:0;width:220px;font-family:'Zalando Sans', system-ui, sans-serif}.ds-marker{position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(90deg,rgba(228,192,97,.2),rgba(228,192,97,.07));border-left:3px solid var(--brass, #e4c061);pointer-events:none;transition:transform .38s var(--ease-out, cubic-bezier(0.16,1,0.3,1))}.ds-rail:has(li:nth-child(3) button:hover) .ds-marker{transform:translateY(36px)}.ds-rail:has(li:nth-child(4) button:hover) .ds-marker{transform:translateY(72px)}.ds-rail:has(li:nth-child(5) button:hover) .ds-marker{transform:translateY(108px)}.ds-rail button{display:block;width:100%;height:36px;padding:0 0 0 20px;text-align:left;background:none;border:0;color:#e7e1d4;font-family:inherit;font-size:16px;letter-spacing:-.01em;cursor:pointer;transition:color .3s}.ds-rail button:hover{color:#fff}.ds-rail button[aria-current=\"true\"]{color:var(--brass, #e4c061)}"
+    },
+    {
+      "name": "Section Head and Menu Row",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Fleuron, Trirong caps title and strapline over a priced row with dotted leader, diet dot, tag and Add pill.",
+      "html": "<div class=\"ds-sec\"><header class=\"ds-head\"><svg viewBox=\"0 0 48 48\" width=\"34\" height=\"34\" aria-hidden=\"true\"><g fill=\"currentColor\"><path fill-rule=\"evenodd\" transform=\"translate(24 27.5)\" d=\"M0 0C-8.60 -7.50 -4.73 -20.00 0 -25C4.73 -20.00 8.60 -7.50 0 0ZM0 -5.50C-1.38 -10.00 -0.83 -15.50 0 -18.50C0.83 -15.50 1.38 -10.00 0 -5.50Z\"/><path fill-rule=\"evenodd\" transform=\"translate(24 28.5) rotate(-80)\" d=\"M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z\"/><path fill-rule=\"evenodd\" transform=\"translate(24 28.5) rotate(80)\" d=\"M0 0C-8.40 -6.45 -4.62 -17.20 0 -21.5C4.62 -17.20 8.40 -6.45 0 0ZM0 -4.73C-1.34 -8.60 -0.81 -13.33 0 -15.91C0.81 -13.33 1.34 -8.60 0 -4.73Z\"/><path transform=\"translate(24 27) rotate(180)\" d=\"M0 0C-8.40 -5.55 -4.62 -14.80 0 -18.5C4.62 -14.80 8.40 -5.55 0 0Z\"/><ellipse transform=\"translate(14.4 13.2) rotate(-22)\" rx=\"2.9\" ry=\"4.4\"/><ellipse transform=\"translate(16.6 38.6) rotate(-35)\" rx=\"3.3\" ry=\"2.5\"/><ellipse transform=\"translate(33.6 13.2) rotate(22)\" rx=\"2.9\" ry=\"4.4\"/><ellipse transform=\"translate(31.4 38.6) rotate(35)\" rx=\"3.3\" ry=\"2.5\"/></g></svg><h2>Basmati</h2><p>Fragrant rice. Timeless flavours.</p></header><article class=\"ds-dish\"><div class=\"ds-top\"><h3>Nawabi Kachi Dum Murgh Biriyani</h3><i></i><span>₹269</span></div><div class=\"ds-meta\"><span class=\"ds-diet\"><b></b>Non-veg</span><span class=\"ds-tag\">Chef's special</span><button class=\"ds-add2\">+ Add</button></div><p class=\"ds-desc\">Kolkata style aromatized rice preparation slow cooked with flavourful chicken</p></article></div>",
+      "css": ".ds-sec{max-width:520px;font-family:'Zalando Sans', system-ui, sans-serif;background:var(--ink, #0b0a08);padding:24px}.ds-head{display:grid;grid-template-columns:auto 1fr;column-gap:14px;margin-bottom:2.6rem}.ds-head svg{color:var(--brass, #e4c061)}.ds-head h2{margin:0;font-family:Trirong, Georgia, serif;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;color:var(--brass, #e4c061)}.ds-head p{grid-column:2;margin:6px 0 0;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:#d8b65c}.ds-top{display:flex;align-items:baseline;gap:10px}.ds-top h3{margin:0;font-weight:400;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:#fbf8f1}.ds-top i{flex:1;min-width:24px;border-bottom:1.5px dotted rgba(243,239,230,.38);transform:translateY(-4px)}.ds-top span{font-size:16.5px;color:#fbf8f1;font-variant-numeric:tabular-nums lining-nums}.ds-meta{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:13.5px;color:#d4cdbf}.ds-diet{display:inline-flex;align-items:center;gap:7px}.ds-diet b{width:8px;height:8px;border-radius:99px;background:#d9453b}.ds-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;background:rgba(228,192,97,.16);color:#e9cd7c}.ds-add2{margin-left:auto;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line, rgba(228,192,97,.22));background:transparent;color:var(--brass, #e4c061);font-size:13px;cursor:pointer;transition:background-color .25s,color .25s}.ds-add2:hover{background:var(--brass, #e4c061);color:var(--ink, #0b0a08)}.ds-desc{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:#8c8574;max-width:52ch}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Brass Under the String Lights",
+    "overview": "The Lay Lawn is the dark, upscale restaurant page done at full craft and on purpose. A warm near-black ground carries one metal, brass, which does the speaking: the serif display caps, the openwork fleuron mark, the hairline that closes the hero, the single solid action. Ivory carries everything that is read. The night-lawn photograph sells the evening; the interface sits on it like a brass-edged menu card set down on a lit table.\n\nDensity is that of a printed carte, not an app. The menu is a two-column priced list with dotted leaders, a sticky category rail and hairline column rules; content is the proof, so dishes and rupee prices carry the page, not adjectives. Controls are pills: one solid brass, the rest brass outlines or hairline-ringed dark pills. Depth is low and warm, made by dark drop shadows and translucent ink panels over the photograph, never by glow.\n\nMotion is one compact arrival (about 1.4s) whose focal move is the headline rising out of its mask, then a single signature interaction: the brass marker gliding along the rail as the menu scrolls. Reduced motion shows the page settled from the first frame.",
+    "keyCharacteristics": [
+      "Warm near-black ground, one brass accent, ivory reading text, hairline rules.",
+      "Trirong 600 uppercase for display and section heads; Zalando Sans 400 to 600 for everything functional.",
+      "Pill geometry for every control; 12px for the two panels (booking bar, popovers).",
+      "The authored openwork fleuron (`#lotus`) is the only ornament: brand mark and section mark.",
+      "Atmosphere photography only, never dish photography."
+    ],
+    "rules": [
+      {
+        "name": "The One Metal Rule",
+        "body": "Brass is the only accent hue. Green and red appear only as diet and spice facts; no pink, no second accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Solid Rule",
+        "body": "On any view there is exactly one solid-brass control: \"Find a table\" on the page, or a dialog's own submit. Every other action is a brass outline, a hairline pill or a text link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ivory Reads Rule",
+        "body": "Brass is for display and marks; anything longer than a heading is set in ivory or stone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Engraved Caps Rule",
+        "body": "Trirong appears only in uppercase, only in brass, and only at heading sizes. It never sets running text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-Case Controls Rule",
+        "body": "Buttons, nav and field labels are sentence case in Zalando Sans. Tracked uppercase is reserved for the strapline and sub-labels under a heading, never above one.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shadow-Not-Glow Rule",
+        "body": "Shadows are black and close. A coloured or brass glow is never a depth device.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep exactly one solid brass action per view; make every other action a brass outline (1.5px) or hairline pill.",
+      "Do set display and section titles in Trirong 600 uppercase brass, and everything functional in Zalando Sans sentence case.",
+      "Do mark sections and the brand with the `#lotus` fleuron, drawn in currentColor.",
+      "Do separate with hairlines (rgba 243,239,230 at 10%) and close major bands with the old-brass rule (#8a6f2e).",
+      "Do use the house ease-out for every arrival and the 0.38s rail glide for category changes, and ship a settled reduced-motion state.",
+      "Do keep imagery to atmosphere: the lawn, lanterns, tables, kitchen fire."
+    ],
+    "donts": [
+      "Don't use dish photography or generated plates of food.",
+      "Don't introduce a second accent hue; sakura pink, gradient strips and pink glows belong to the retired world.",
+      "Don't fill buttons with gradients or give them coloured glows; brass is a flat fill.",
+      "Don't put tracked uppercase kickers or eyebrows above headings, on the page or in dialogs.",
+      "Don't add a second solid brass button to a view; a dialog may carry its own single solid submit, nothing more.",
+      "Don't let the load sequence grow past one compact moment of about 1.4s or compete with the headline rise."
+    ]
+  }
+}
