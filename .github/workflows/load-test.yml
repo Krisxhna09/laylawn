@@ -1,0 +1,55 @@
+name: Cloud Load Test (k6)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Live website URL (include https://)'
+        required: true
+        type: string
+      rate_per_min:
+        description: 'Arrival rate (users/requests per minute)'
+        required: true
+        default: '1000'
+        type: string
+      duration:
+        description: 'Test duration (e.g. 1m, 2m, 5m)'
+        required: true
+        default: '2m'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  k6_cloud_runner:
+    name: Run k6 Load Test from GitHub Cloud Runner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Grafana k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Validate inputs and run k6 arrival-rate test
+        env:
+          TARGET_URL: ${{ inputs.target_url }}
+          RATE: ${{ inputs.rate_per_min }}
+          DURATION: ${{ inputs.duration }}
+        run: |
+          if ! [[ "$TARGET_URL" =~ ^https?://[^[:space:]]+$ ]]; then
+            echo "Error: target_url must start with http:// or https:// without spaces." >&2
+            exit 1
+          fi
+          if ! [[ "$RATE" =~ ^[0-9]+$ ]] || [ "$RATE" -lt 1 ] || [ "$RATE" -gt 10000 ]; then
+            echo "Error: rate_per_min must be a number between 1 and 10000." >&2
+            exit 1
+          fi
+          if ! [[ "$DURATION" =~ ^[0-9]+(s|m)$ ]]; then
+            echo "Error: duration must match <number>s or <number>m (e.g. 2m)." >&2
+            exit 1
+          fi
+
+          ulimit -n 65535 || true
+          k6 run test/rate-1000pm.k6.js
